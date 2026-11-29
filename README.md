@@ -110,7 +110,7 @@ in the cluster. Nobody applies manifests by hand. The flow here is:
 | Code quality | SonarQube (sonar-maven-plugin 5.9.0.7382) |
 | CI | Jenkins declarative pipeline |
 | Container | Docker, multi-stage build, Temurin 21 |
-| Kubernetes | Plain manifests + Helm chart (apiVersion v2; works with Helm 3 and 4) |
+| Kubernetes | Plain manifests + Helm chart (apiVersion v2; works with Helm 3 and 4 — Helm 4.3.2 is the current line, 13 Nov 2026; Helm 3 is security-fixes-only until 10 Feb 2027, so prefer Helm 4 for new installs) |
 | GitOps | ArgoCD Application, automated sync |
 | Registry | Docker Hub (`docker.io/vinodg/gitops-demo`) |
 
@@ -163,7 +163,8 @@ in the cluster. Nobody applies manifests by hand. The flow here is:
 
 - Java 17+ and Maven 3.9 (to build the app locally)
 - Docker (to build the image)
-- A Kubernetes cluster with Helm 3 or 4 and ArgoCD installed (to deploy)
+- A Kubernetes cluster with Helm 4 (4.3.2 current; Helm 3 works but is
+  security-fixes-only until 10 Feb 2027) and ArgoCD installed (to deploy)
 - A Jenkins server with the plugins below, a SonarQube server, and a
   container registry account (Docker Hub by default)
 
