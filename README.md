@@ -362,7 +362,7 @@ That runs `mvn clean test`, lints and renders the Helm chart with
 
 ### Local test results
 
-Verified 28 November 2026 in this workspace (Temurin JDK 21, Maven 3.9.9,
+Verified 29 November 2026 in this workspace (Temurin JDK 21, Maven 3.9.9,
 offline against a local repository populated by
 `scripts/populate-maven-repo.py`, because Java cannot reach Maven Central
 through this sandbox's egress proxy — see the note in
@@ -370,7 +370,8 @@ through this sandbox's egress proxy — see the note in
 
 - `mvn -f app/pom.xml clean test` — **BUILD SUCCESS, 10 tests run, 0
   failures, 0 errors, 0 skipped** (5 `GreetingServiceTest` unit tests +
-  5 `HomeControllerTest` MockMvc HTTP tests, ~16 s).
+  5 `HomeControllerTest` MockMvc HTTP tests; `mvn clean test` took 20.3 s
+  in total).
 - `mvn -f app/pom.xml clean package -DskipTests` — **BUILD SUCCESS**,
   executable jar `app/target/gitops-demo-1.0.0.jar` (22 MB, Spring Boot
   repackaged).
@@ -407,7 +408,7 @@ through this sandbox's egress proxy — see the note in
 
 ## Screenshots
 
-Real output from local runs on 28 November 2026 (Spring Boot 3.5.16, Java
+Real output from local runs on 29 November 2026 (Spring Boot 3.5.16, Java
 17, Maven 3.9.9, Helm 3.17.0). The images are terminal captures of actual
 commands — nothing is mocked up. Jenkins runs, ArgoCD sync,
 `kubectl apply`, Docker builds and SonarQube scans have no screenshots
