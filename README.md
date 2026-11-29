@@ -44,6 +44,10 @@ flowchart LR
     K8s --> App["gitops-demo pods\n2 replicas, /health probes"]
 ```
 
+The diagram was validated with the mermaid 11 parser on 29 November
+2026 — it parses cleanly. (The `[skip ci]` edge label is quoted, which
+is what the parser requires for square brackets inside a label.)
+
 ```text
 Developer ──push──> GitHub ──webhook──> Jenkins ──test + scan──> SonarQube
                                                         │
