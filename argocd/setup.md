@@ -8,9 +8,13 @@ kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubuse
 kubectl wait --for=condition=available deployment/argocd-server -n argocd --timeout=300s
 ```
 
-ArgoCD 3.6.3 is the latest stable release as of 28 November 2026 (the
+ArgoCD 3.6.3 is the latest stable release as of 30 November 2026 (the
 3.6 line is current; 3.5 and 3.4 still receive patches, 3.3 is end of
-life). Pin the install to a release tag instead of the `stable` branch
+life). Note that 3.6.3 (24 November 2026) is a security release: it
+fixes seven advisories, including an unauthenticated request that can
+crash the API server, so do not install 3.6.2 or earlier. The next
+minor, 3.7, is scheduled for a first release candidate on 15 December
+2026 with general availability on 2 February 2027. Pin the install to a release tag instead of the `stable` branch
 so a fresh install is reproducible — check the ArgoCD releases page for
 a newer patch before installing, and confirm your Kubernetes version
 against the release's tested range (3.6 covers 1.34–1.37).
