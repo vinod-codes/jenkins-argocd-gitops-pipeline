@@ -174,6 +174,15 @@ in the cluster. Nobody applies manifests by hand. The flow here is:
 
 ## Jenkins configuration
 
+Use the current LTS line: **2.580.3** (25 November 2026; the 2.580 line
+gets security updates until the next LTS baseline lands, around
+23 December 2026). Since LTS 2.555.1 the Jenkins **controller** needs
+Java 21 or 25 — Java 17 no longer runs it. That does not change the
+build: the app still targets Java 17, so the `JDK 17` global tool below
+is for the build agent, and the pipeline's `tools` block picks it (plus
+`Maven 3.9`) by name. If your controller runs on Java 21, keep the
+agent JDK at 17 for this build; do not "fix" it to 21.
+
 ### Plugins
 
 - Git
@@ -183,8 +192,9 @@ in the cluster. Nobody applies manifests by hand. The flow here is:
 
 ### Global tools
 
-- JDK 17 (name it `JDK 17` or update the pipeline)
-- Maven 3.9
+- JDK 17 (name it `JDK 17` — the pipeline's `tools` block refers to it
+  by this name; rename the tool there if you call it something else)
+- Maven 3.9 (same: the pipeline refers to it as `Maven 3.9`)
 
 ### Credentials (Manage Jenkins → Credentials)
 
