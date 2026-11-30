@@ -36,6 +36,14 @@
 pipeline {
     agent any
 
+    tools {
+        // Names must match the Jenkins global tools (Manage Jenkins ->
+        // Tools). JDK 17 builds the app; the Jenkins controller itself
+        // needs Java 21 or later on current LTS (2.580.x).
+        jdk 'JDK 17'
+        maven 'Maven 3.9'
+    }
+
     options {
         // The 'Build and Test' stage does an explicit `checkout scm`, so
         // skip the default checkout to avoid checking out twice.
