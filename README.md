@@ -315,7 +315,7 @@ See `argocd/setup.md` for the full steps. In short:
 ```bash
 # Install ArgoCD (once per cluster).
 kubectl create namespace argocd
-kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.3/manifests/install.yaml
+kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.4/manifests/install.yaml
 
 # Register this repository's Application.
 kubectl apply -f argocd/application.yaml
