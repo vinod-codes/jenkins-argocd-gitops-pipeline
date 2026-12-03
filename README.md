@@ -45,7 +45,7 @@ flowchart LR
 ```
 
 The diagram was validated with the mermaid 12 parser (12.4.1, the
-current line) on 2 December 2026 — it parses cleanly. (The `[skip ci]`
+current line) on 3 December 2026 — it parses cleanly. (The `[skip ci]`
 edge label is quoted, which is what the parser requires for square
 brackets inside a label; the 12.x restriction on brackets applies to
 edge IDs, not to quoted labels.)
@@ -110,13 +110,13 @@ in the cluster. Nobody applies manifests by hand. The flow here is:
 | Layer | Choice |
 |---|---|
 | Language | Java 17 |
-| Framework | Spring Boot 3.5.16 (web + Thymeleaf) — the final 3.x open-source patch (3.5.x left open-source support on 30 Jun 2026); the current stable line is 4.2.0 (Nov 2026), and the 4.x upgrade is a generation change (Spring Framework 7, Jakarta EE 11, Jackson 3) tracked separately, not silently applied |
+| Framework | Spring Boot 3.5.16 (web + Thymeleaf) — the final 3.x open-source patch (3.5.x left open-source support on 30 Jun 2026); the current stable line is 4.2.0 (19 Nov 2026), and the 4.x upgrade is a generation change (Spring Framework 7, Jakarta EE 11, Jackson 3) tracked separately, not silently applied. 4.0's open-source support ends 31 Dec 2026, so 4.1 (until 31 Jul 2027) or 4.2 (until 31 Dec 2027) is the landing line when the upgrade happens |
 | Build | Maven 3.9 |
 | Tests | JUnit 5, Spring Boot Test, MockMvc |
 | Code quality | SonarQube (sonar-maven-plugin 5.9.0.7382) |
 | CI | Jenkins declarative pipeline |
 | Container | Docker, multi-stage build, Temurin 21 |
-| Kubernetes | Plain manifests + Helm chart (apiVersion v2; works with Helm 3 and 4 — Helm 4.3.2 is the current line, 13 Nov 2026; Helm 3 is security-fixes-only until 10 Feb 2027, so prefer Helm 4 for new installs) |
+| Kubernetes | Plain manifests + Helm chart (apiVersion v2; works with Helm 3 and 4 — Helm 4.3.2 is the current line, 13 Nov 2026, next minor 4.4.0 scheduled for 13 Jan 2027; Helm 3 is security-fixes-only until 10 Feb 2027, so prefer Helm 4 for new installs) |
 | GitOps | ArgoCD Application, automated sync |
 | Registry | Docker Hub (`docker.io/vinodg/gitops-demo`) |
 
@@ -379,7 +379,7 @@ That runs `mvn clean test`, lints and renders the Helm chart with
 
 ### Local test results
 
-Verified 30 November 2026 in this workspace (Temurin JDK 21, Maven 3.9.9,
+Verified 3 December 2026 in this workspace (Temurin JDK 21, Maven 3.9.9,
 offline against a local repository populated by
 `scripts/populate-maven-repo.py`, because Java cannot reach Maven Central
 through this sandbox's egress proxy — see the note in
@@ -387,13 +387,15 @@ through this sandbox's egress proxy — see the note in
 
 - `mvn -f app/pom.xml clean test` — **BUILD SUCCESS, 10 tests run, 0
   failures, 0 errors, 0 skipped** (5 `GreetingServiceTest` unit tests +
-  5 `HomeControllerTest` MockMvc HTTP tests; `mvn clean test` took 22.8 s
-  in total).
+  5 `HomeControllerTest` MockMvc HTTP tests; `mvn clean test` took 15.1 s
+  in total). The Surefire run is warning-free: Mockito runs as a Java
+  agent (see `app/pom.xml`), so the JDK 21 self-attachment warning from
+  earlier runs is gone.
 - `mvn -f app/pom.xml clean package -DskipTests` — **BUILD SUCCESS**,
   executable jar `app/target/gitops-demo-1.0.0.jar` (22 MB, Spring Boot
   repackaged).
 - Ran the built jar locally and curled it: `/health` returned
-  `{"status":"UP","version":"1.0.0","app":"gitops-demo"}`,
+  `{"app":"gitops-demo","version":"1.0.0","status":"UP"}`,
   `/api/greet?name=Vinod` returned
   `{"message":"Hello, Vinod! Welcome to the GitOps demo."}`, `/` rendered
   the welcome page, and an unknown path returned 404.
@@ -425,8 +427,8 @@ through this sandbox's egress proxy — see the note in
 
 ## Screenshots
 
-Real output from local runs on 30 November 2026 (Spring Boot 3.5.16, Java
-17, Maven 3.9.9, Helm 3.17.0). The images are terminal captures of actual
+Real output from local runs on 3 December 2026 (Spring Boot 3.5.16, Temurin
+JDK 21, Maven 3.9.9, Helm 3.17.0). The images are terminal captures of actual
 commands — nothing is mocked up. Jenkins runs, ArgoCD sync,
 `kubectl apply`, Docker builds and SonarQube scans have no screenshots
 because they cannot run in this environment; see
