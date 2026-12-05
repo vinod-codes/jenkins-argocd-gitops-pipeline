@@ -1,35 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="610" viewBox="0 0 1080 610" role="img" aria-label="local-checks.sh — Maven tests + Helm render + YAML checks">
-<rect width="1080" height="610" rx="10" fill="#0d1117"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="547" viewBox="0 0 1080 547" role="img" aria-label="local-checks.sh — Maven tests + Helm render + YAML checks">
+<rect width="1080" height="547" rx="10" fill="#0d1117"/>
 <rect width="1080" height="38" rx="10" fill="#161b22"/>
 <rect y="28" width="1080" height="10" fill="#161b22"/>
 <circle cx="22" cy="19" r="6" fill="#ff5f56"/>
 <circle cx="42" cy="19" r="6" fill="#ffbd2e"/>
 <circle cx="62" cy="19" r="6" fill="#27c93f"/>
 <text x="94" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#8b949e">local-checks.sh — Maven tests + Helm render + YAML checks</text>
-<text x="22" y="59" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">$</text>
-<text x="22" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">bash scripts/local-checks.sh</text>
-<text x="22" y="101" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">== 1. Shell syntax check ==</text>
-<text x="22" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">scripts parse OK</text>
-<text x="22" y="143" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">== 2. Maven unit tests (offline) ==</text>
-<text x="22" y="164" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.200 s -- in</text>
-<text x="22" y="185" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  com.vinodg.gitopsdemo.GreetingServiceTest</text>
-<text x="22" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.653 s -- in</text>
-<text x="22" y="227" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  com.vinodg.gitopsdemo.HomeControllerTest</text>
-<text x="22" y="248" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0</text>
-<text x="22" y="269" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] BUILD SUCCESS</text>
-<text x="22" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Total time:  14.974 s</text>
-<text x="22" y="311" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">== 3. Helm chart lint + render ==</text>
-<text x="22" y="332" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">1 chart(s) linted, 0 chart(s) failed</text>
-<text x="22" y="353" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">rendered 2 manifests: Service, Deployment</text>
-<text x="22" y="374" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">== 4. Plain manifests parse check ==</text>
-<text x="22" y="395" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">/home/hatch/workspace/devops-projects/jenkins-argocd-gitops-pipeline/k8s/deployment.yaml -&gt;</text>
-<text x="22" y="416" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  ['Deployment']</text>
-<text x="22" y="437" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">/home/hatch/workspace/devops-projects/jenkins-argocd-gitops-pipeline/k8s/kustomization.yaml -&gt;</text>
-<text x="22" y="458" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  ['Kustomization']</text>
-<text x="22" y="479" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">/home/hatch/workspace/devops-projects/jenkins-argocd-gitops-pipeline/k8s/namespace.yaml -&gt; ['Namespace']</text>
-<text x="22" y="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">/home/hatch/workspace/devops-projects/jenkins-argocd-gitops-pipeline/k8s/service.yaml -&gt; ['Service']</text>
-<text x="22" y="521" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">== 5. ArgoCD manifest parse check ==</text>
-<text x="22" y="542" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">Application: gitops-demo | path: helm/app-chart</text>
-<text x="22" y="563" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">All local checks passed.</text>
-<text x="22" y="584" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">Real output from a local run — 4 December 2026</text>
+<text x="22" y="59" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#7ee787" font-weight="bold">$</text><text x="38" y="59" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#e6edf3" font-weight="bold">bash scripts/local-checks.sh</text>
+<text x="22" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">== 1. Shell syntax check ==</text>
+<text x="22" y="101" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">scripts parse OK</text>
+<text x="22" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">== 2. Maven unit tests (offline) ==</text>
+<text x="22" y="143" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Running com.vinodg.gitopsdemo.GreetingServiceTest</text>
+<text x="22" y="164" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Running com.vinodg.gitopsdemo.HomeControllerTest</text>
+<text x="22" y="185" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0</text>
+<text x="22" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] BUILD SUCCESS</text>
+<text x="22" y="227" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Total time:  20.236 s</text>
+<text x="22" y="248" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">== 3. Helm chart lint + render ==</text>
+<text x="22" y="269" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">1 chart(s) linted, 0 chart(s) failed</text>
+<text x="22" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">rendered 2 manifests: Service, Deployment</text>
+<text x="22" y="311" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">== 4. Plain manifests parse check ==</text>
+<text x="22" y="332" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">/home/hatch/workspace/devops-projects/jenkins-argocd-gitops-pipeline/k8s/deployment.yaml -&gt;</text>
+<text x="22" y="353" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  ['Deployment']</text>
+<text x="22" y="374" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">/home/hatch/workspace/devops-projects/jenkins-argocd-gitops-pipeline/k8s/kustomization.yaml -&gt;</text>
+<text x="22" y="395" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  ['Kustomization']</text>
+<text x="22" y="416" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">/home/hatch/workspace/devops-projects/jenkins-argocd-gitops-pipeline/k8s/namespace.yaml -&gt; ['Namespace']</text>
+<text x="22" y="437" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">/home/hatch/workspace/devops-projects/jenkins-argocd-gitops-pipeline/k8s/service.yaml -&gt; ['Service']</text>
+<text x="22" y="458" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">== 5. ArgoCD manifest parse check ==</text>
+<text x="22" y="479" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">Application: gitops-demo | path: helm/app-chart</text>
+<text x="22" y="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">All local checks passed.</text>
+<text x="22" y="521" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">Real output from a local run — 5 December 2026</text>
 </svg>
