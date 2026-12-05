@@ -337,9 +337,19 @@ def main():
     # provider, which Maven wants at the Boot-managed 1.12.2, not the
     # 1.14.2 from surefire's own management) is covered too.
     plugin_seeds = [s for s in SEEDS if s not in project_seeds]
+    # Pass 2 gets its own seen set: an artifact already visited in pass 1
+    # must be re-resolved here, because its transitive versions differ per
+    # context (project dependencyManagement vs the plugin's own). Sharing
+    # pass 1's seen set silently skipped the plugin realm's versions —
+    # e.g. spring-context 7.0.11 was visited in pass 1, where Boot manages
+    # micrometer-observation at 1.17.3, so pass 2 never enqueued the 1.16.9
+    # the spring-boot-maven-plugin repackage realm actually needs, and
+    # `mvn clean package` failed offline on 5 Dec 2026. Re-visiting costs
+    # only POM parsing: fetch_pom/fetch_jar skip files already downloaded.
+    plugin_seen = set()
     jars2, poms2 = resolve(plugin_seeds, False, True, fallback_mgmt,
-                           fallback_props, seen)
-    print(f"\nDone: {len(seen)} artifacts, {jars + jars2} jars, "
+                           fallback_props, plugin_seen)
+    print(f"\nDone: {len(seen) + len(plugin_seen)} artifacts, {jars + jars2} jars, "
           f"{poms + poms2} POMs resolved.")
 
 
