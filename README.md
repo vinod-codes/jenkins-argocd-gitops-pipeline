@@ -45,7 +45,7 @@ flowchart LR
 ```
 
 The diagram was validated with the mermaid 12 parser (12.4.1, the
-current line) on 3 December 2026 — it parses cleanly. (The `[skip ci]`
+current line) on 5 December 2026 — it parses cleanly. (The `[skip ci]`
 edge label is quoted, which is what the parser requires for square
 brackets inside a label; the 12.x restriction on brackets applies to
 edge IDs, not to quoted labels.)
@@ -110,9 +110,9 @@ in the cluster. Nobody applies manifests by hand. The flow here is:
 | Layer | Choice |
 |---|---|
 | Language | Java 17 |
-| Framework | Spring Boot 4.1.3 (web + Thymeleaf) — upgraded 4 Dec 2026 from 3.5.16, the final 3.x open-source patch (3.5.x left open-source support on 30 Jun 2026 and the Dec 2026 CVEs have no open-source fix on 3.5.x). The generation change brings Spring Framework 7, Jakarta EE 11 and Jackson 3; 4.1.3 is the current supported line (OSS support to 31 Jul 2027). The 4.2 line (19 Nov 2026) is the next landing line |
+| Framework | Spring Boot 4.1.3 (web + Thymeleaf) — upgraded 4 Dec 2026 from 3.5.16, the final 3.x open-source patch (3.5.x left open-source support on 30 Jun 2026 and the Dec 2026 CVEs, including CVE-2026-59414, CVSS 9.1, disclosed 2 Dec 2026, have no open-source fix on 3.5.x). The generation change brings Spring Framework 7, Jakarta EE 11 and Jackson 3; 4.1.3 is the current supported line (OSS support to 31 Jul 2027). The 4.2 line (19 Nov 2026) is the next landing line |
 | Build | Maven 3.9 |
-| Tests | JUnit 5, Spring Boot Test, MockMvc |
+| Tests | JUnit 6.0.3 (managed by Spring Boot 4.1.3), Spring Boot Test, MockMvc |
 | Code quality | SonarQube (sonar-maven-plugin 5.9.0.7382) |
 | CI | Jenkins declarative pipeline |
 | Container | Docker, multi-stage build, Temurin 21 |
@@ -234,7 +234,9 @@ mvn -f app/pom.xml clean package -DskipTests
 java -jar app/target/gitops-demo-1.0.0.jar
 # The app listens on http://localhost:8080
 #   /            welcome page
-#   /health      {"status":"UP","app":"gitops-demo","version":"1.0.0"}
+#   /health      {"version":"1.0.0","app":"gitops-demo","status":"UP"}
+#   (the three fields are the same every run; their order varies because
+#   the endpoint returns Map.of — 3 Dec 2026 showed app/version/status)
 #   /api/greet?name=Vinod
 ```
 
@@ -379,7 +381,7 @@ That runs `mvn clean test`, lints and renders the Helm chart with
 
 ### Local test results
 
-Verified 3 December 2026 in this workspace (Temurin JDK 21, Maven 3.9.9,
+Verified 5 December 2026 in this workspace (Temurin JDK 21, Maven 3.9.9,
 offline against a local repository populated by
 `scripts/populate-maven-repo.py`, because Java cannot reach Maven Central
 through this sandbox's egress proxy — see the note in
@@ -387,15 +389,18 @@ through this sandbox's egress proxy — see the note in
 
 - `mvn -f app/pom.xml clean test` — **BUILD SUCCESS, 10 tests run, 0
   failures, 0 errors, 0 skipped** (5 `GreetingServiceTest` unit tests +
-  5 `HomeControllerTest` MockMvc HTTP tests; `mvn clean test` took 15.1 s
+  5 `HomeControllerTest` MockMvc HTTP tests; `mvn clean test` took 20.2 s
   in total). The Surefire run is warning-free: Mockito runs as a Java
   agent (see `app/pom.xml`), so the JDK 21 self-attachment warning from
   earlier runs is gone.
-- `mvn -f app/pom.xml clean package -DskipTests` — **BUILD SUCCESS**,
-  executable jar `app/target/gitops-demo-1.0.0.jar` (22 MB, Spring Boot
-  repackaged).
+- `mvn -f app/pom.xml clean package -DskipTests` — **BUILD SUCCESS**
+  (10.0 s), executable jar `app/target/gitops-demo-1.0.0.jar` (21.6 MB,
+  Spring Boot repackaged). The jar plugin is pinned to 3.4.2 in
+  `app/pom.xml` because Boot 4.1.3 manages 3.5.1, which needs
+  plexus-utils 4.0.3 — not in the pre-populated offline repository.
 - Ran the built jar locally and curled it: `/health` returned
-  `{"app":"gitops-demo","version":"1.0.0","status":"UP"}`,
+  `{"version":"1.0.0","app":"gitops-demo","status":"UP"}` (key order
+  varies run to run — the endpoint returns `Map.of`),
   `/api/greet?name=Vinod` returned
   `{"message":"Hello, Vinod! Welcome to the GitOps demo."}`, `/` rendered
   the welcome page, and an unknown path returned 404.
@@ -427,7 +432,7 @@ through this sandbox's egress proxy — see the note in
 
 ## Screenshots
 
-Real output from local runs on 4 December 2026 (Spring Boot 4.1.3, Temurin
+Real output from local runs on 5 December 2026 (Spring Boot 4.1.3, Temurin
 JDK 21, Maven 3.9.9, Helm 3.17.0). The images are terminal captures of actual
 commands — nothing is mocked up. Jenkins runs, ArgoCD sync,
 `kubectl apply`, Docker builds and SonarQube scans have no screenshots
