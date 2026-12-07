@@ -7,7 +7,8 @@
 ![Helm](https://img.shields.io/badge/Helm-3%20%7C%204-0F1689?logo=helm&logoColor=white)
 ![ArgoCD](https://img.shields.io/badge/ArgoCD-automated%20sync-EF7B4D?logo=argo&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-2%20replicas-326CE5?logo=kubernetes&logoColor=white)
-
+> **Status: not yet deployed - built and tested locally only.**
+> 
 > **Push code → Jenkins builds, tests and scans it → the image tag is
 > committed back to Git → ArgoCD deploys whatever Git says.** No manual
 > deploys, no drift: the cluster always matches the Git history.
