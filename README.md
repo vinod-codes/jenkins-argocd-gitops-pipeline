@@ -45,7 +45,7 @@ flowchart LR
 ```
 
 The diagram was validated with the mermaid 12 parser (12.4.1, the
-current line) on 7 December 2026 — it parses cleanly. (The `[skip ci]`
+current line) on 8 December 2026 — it parses cleanly. (The `[skip ci]`
 edge label is quoted, which is what the parser requires for square
 brackets inside a label; the 12.x restriction on brackets applies to
 edge IDs, not to quoted labels.)
@@ -116,7 +116,7 @@ in the cluster. Nobody applies manifests by hand. The flow here is:
 | Code quality | SonarQube (sonar-maven-plugin 5.9.0.7382) |
 | CI | Jenkins declarative pipeline |
 | Container | Docker, multi-stage build, Temurin 21 |
-| Kubernetes | Plain manifests + Helm chart (apiVersion v2; works with Helm 3 and 4 — Helm 4.3.2 is the current line, 13 Nov 2026, next minor 4.4.0 scheduled for 13 Jan 2027; Helm 3 is security-fixes-only until 10 Feb 2027, so prefer Helm 4 for new installs) |
+| Kubernetes | Plain manifests + Helm chart (apiVersion v2; works with Helm 3 and 4 — Helm 4.3.3 is the current line, 6 Dec 2026 (security release fixing seven vulnerabilities), next minor 4.4.0 scheduled for 13 Jan 2027; Helm 3 is security-fixes-only until 10 Feb 2027, so prefer Helm 4 for new installs) |
 | GitOps | ArgoCD Application, automated sync |
 | Registry | Docker Hub (`docker.io/vinodg/gitops-demo`) |
 
@@ -169,7 +169,7 @@ in the cluster. Nobody applies manifests by hand. The flow here is:
 
 - Java 17+ and Maven 3.9 (to build the app locally)
 - Docker (to build the image)
-- A Kubernetes cluster with Helm 4 (4.3.2 current; Helm 3 works but is
+- A Kubernetes cluster with Helm 4 (4.3.3 current, security release 6 Dec 2026; Helm 3 works but is
   security-fixes-only until 10 Feb 2027) and ArgoCD installed (to deploy)
 - A Jenkins server with the plugins below, a SonarQube server, and a
   container registry account (Docker Hub by default)
@@ -178,7 +178,7 @@ in the cluster. Nobody applies manifests by hand. The flow here is:
 
 Use the current LTS line: **2.580.3** (25 November 2026; the 2.580 line
 gets security updates until the next LTS baseline lands, around
-23 December 2026 — 16 days left as of 7 December 2026). Since LTS 2.555.1 the Jenkins **controller** needs
+23 December 2026 — 15 days left as of 8 December 2026). Since LTS 2.555.1 the Jenkins **controller** needs
 Java 21 or 25 — Java 17 no longer runs it. That does not change the
 build: the app still targets Java 17, so the `JDK 17` global tool below
 is for the build agent, and the pipeline's `tools` block picks it (plus
@@ -239,7 +239,8 @@ java -jar app/target/gitops-demo-1.0.0.jar
 #   the endpoint returns Map.of — 3 Dec 2026 showed app/version/status,
 #   6 Dec 2026 showed status/version/app on the 8080 run and
 #   version/status/app on a second run the same day, and 7 Dec 2026
-#   showed app/version/status again on the 8080 run)
+#   showed app/version/status again on the 8080 run, and 8 Dec 2026
+#   showed status/version/app on the 8080 run)
 #   /api/greet?name=Vinod
 ```
 
@@ -384,7 +385,7 @@ That runs `mvn clean test`, lints and renders the Helm chart with
 
 ### Local test results
 
-Verified 7 December 2026 in this workspace (Temurin JDK 21, Maven 3.9.9,
+Verified 8 December 2026 in this workspace (Temurin JDK 21, Maven 3.9.9,
 offline against a local repository populated by
 `scripts/populate-maven-repo.py`, because Java cannot reach Maven Central
 through this sandbox's egress proxy — see the note in
@@ -392,20 +393,21 @@ through this sandbox's egress proxy — see the note in
 
 - `mvn -f app/pom.xml clean test` — **BUILD SUCCESS, 10 tests run, 0
   failures, 0 errors, 0 skipped** (5 `GreetingServiceTest` unit tests +
-  5 `HomeControllerTest` MockMvc HTTP tests; `mvn clean test` took 31.0 s
+  5 `HomeControllerTest` MockMvc HTTP tests; `mvn clean test` took 56.2 s
   in total). The Surefire run is warning-free: Mockito runs as a Java
   agent (see `app/pom.xml`), so the JDK 21 self-attachment warning from
   earlier runs is gone.
 - `mvn -f app/pom.xml clean package -DskipTests` — **BUILD SUCCESS**
-  (9.0 s), executable jar `app/target/gitops-demo-1.0.0.jar` (21.6 MB,
+  (16.4 s), executable jar `app/target/gitops-demo-1.0.0.jar` (21.6 MB,
   Spring Boot repackaged). The jar plugin is pinned to 3.4.2 in
   `app/pom.xml` because Boot 4.1.3 manages 3.5.1, which needs
   plexus-utils 4.0.3 — not in the pre-populated offline repository.
 - Ran the built jar locally and curled it: `/health` returned
-  `{"app":"gitops-demo","version":"1.0.0","status":"UP"}` (key order
+  `{"status":"UP","version":"1.0.0","app":"gitops-demo"}` (key order
   varies run to run — the endpoint returns `Map.of`; 6 Dec showed
   status/version/app on the 8080 run and version/status/app on a second
-  run, 7 Dec showed app/version/status — the same order as 3 Dec),
+  run, 7 Dec showed app/version/status — the same order as 3 Dec — and
+  8 Dec showed status/version/app),
   `/api/greet?name=Vinod` returned
   `{"message":"Hello, Vinod! Welcome to the GitOps demo."}`, `/` rendered
   the welcome page, and an unknown path returned 404.
@@ -437,7 +439,7 @@ through this sandbox's egress proxy — see the note in
 
 ## Screenshots
 
-Real output from local runs on 7 December 2026 (Spring Boot 4.1.3, Temurin
+Real output from local runs on 8 December 2026 (Spring Boot 4.1.3, Temurin
 JDK 21, Maven 3.9.9, Helm 3.17.0). The images are terminal captures of actual
 commands — nothing is mocked up. Jenkins runs, ArgoCD sync,
 `kubectl apply`, Docker builds and SonarQube scans have no screenshots
