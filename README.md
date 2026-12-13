@@ -110,14 +110,14 @@ in the cluster. Nobody applies manifests by hand. The flow here is:
 | Layer | Choice |
 |---|---|
 | Language | Java 17 |
-| Framework | Spring Boot 4.1.3 (web + Thymeleaf) — upgraded 4 Dec 2026 from 3.5.16, the final 3.x open-source patch (3.5.x left open-source support on 30 Jun 2026 and the Dec 2026 CVEs, including CVE-2026-59414, CVSS 9.1, disclosed 2 Dec 2026, have no open-source fix on 3.5.x). The generation change brings Spring Framework 7, Jakarta EE 11 and Jackson 3; 4.1.3 is the current supported line (OSS support to 31 Jul 2027). The 4.2 line (19 Nov 2026) is the next landing line |
+| Framework | Spring Boot 4.1.3 (web + Thymeleaf) — upgraded 4 Dec 2026 from 3.5.16, the final 3.x open-source patch (3.5.x left open-source support on 30 Jun 2026 and the Dec 2026 CVEs, including CVE-2026-59414, CVSS 9.1, disclosed 2 Dec 2026, have no open-source fix on 3.5.x). The generation change brings Spring Framework 7, Jakarta EE 11 and Jackson 3; 4.1.3 is the latest 4.1 patch (OSS support to 31 Jul 2027). Spring Boot 4.2.0 (19 Nov 2026, OSS support to 31 Dec 2027) is the newest line and the next upgrade target, to land only after the test suite has been run on it |
 | Build | Maven 3.9 |
 | Tests | JUnit 6.0.3 (managed by Spring Boot 4.1.3), Spring Boot Test, MockMvc |
 | Code quality | SonarQube (sonar-maven-plugin 5.9.0.7382) |
 | CI | Jenkins declarative pipeline |
 | Container | Docker, multi-stage build, Temurin 21 |
 | Kubernetes | Plain manifests + Helm chart (apiVersion v2; works with Helm 3 and 4 — Helm 4.3.3 is the current line, 6 Dec 2026 (security release fixing seven vulnerabilities), next minor 4.4.0 scheduled for 13 Jan 2027; Helm 3 is security-fixes-only until 10 Feb 2027, so prefer Helm 4 for new installs) |
-| GitOps | ArgoCD Application, automated sync |
+| GitOps | ArgoCD 3.6.6 Application, automated sync (Kubernetes 1.34–1.37; current patch releases 1.37.4 / 1.36.8 / 1.35.12, 9 Dec 2026) |
 | Registry | Docker Hub (`docker.io/vinodg/gitops-demo`) |
 
 ## Repository structure
@@ -141,7 +141,7 @@ in the cluster. Nobody applies manifests by hand. The flow here is:
 │       │   ├── templates/index.html         # Thymeleaf welcome page
 │       │   └── static/css/main.css
 │       └── test/java/com/vinodg/gitopsdemo/
-│           ├── GreetingServiceTest.java     # 5 unit tests
+│           ├── GreetingServiceTest.java     # 6 unit tests
 │           └── HomeControllerTest.java      # 5 HTTP tests (MockMvc)
 ├── k8s/                       # Plain Kubernetes manifests (no Helm needed)
 │   ├── namespace.yaml
@@ -179,11 +179,11 @@ in the cluster. Nobody applies manifests by hand. The flow here is:
 Use the current LTS line: **2.580.3** (25 November 2026; the 2.580 line
 gets security updates until the next LTS baseline lands, around
 23 December 2026 — 15 days left as of 8 December 2026). Since LTS 2.555.1 the Jenkins **controller** needs
-Java 21 or 25 — Java 17 no longer runs it. That does not change the
-build: the app still targets Java 17, so the `JDK 17` global tool below
-is for the build agent, and the pipeline's `tools` block picks it (plus
-`Maven 3.9`) by name. If your controller runs on Java 21, keep the
-agent JDK at 17 for this build; do not "fix" it to 21.
+Java 21 or 25 — Java 17 no longer runs it. The build agent uses JDK 21
+too: the app still targets Java 17 bytecode (`java.version` in
+`app/pom.xml`, enforced through the compiler release flag), which JDK
+21 builds correctly, and JDK 21 matches the Docker build stage. The
+pipeline's `tools` block picks `JDK 21` (plus `Maven 3.9`) by name.
 
 ### Plugins
 
@@ -194,7 +194,7 @@ agent JDK at 17 for this build; do not "fix" it to 21.
 
 ### Global tools
 
-- JDK 17 (name it `JDK 17` — the pipeline's `tools` block refers to it
+- JDK 21 (name it `JDK 21` — the pipeline's `tools` block refers to it
   by this name; rename the tool there if you call it something else)
 - Maven 3.9 (same: the pipeline refers to it as `Maven 3.9`)
 
@@ -292,15 +292,16 @@ kubectl apply -k k8s/
 kubectl get pods -n gitops-demo
 ```
 
-The Deployment runs 2 replicas with readiness and liveness probes on
-`/health`, CPU/memory requests of 250m/256Mi and limits of 500m/512Mi. The
-Service is ClusterIP, port 80 → container 8080.
+The Deployment runs 2 replicas with startup, readiness and liveness
+probes on `/health`, a read-only root filesystem (only `/tmp` is
+writable), CPU/memory requests of 250m/256Mi and limits of 500m/512Mi.
+The Service is ClusterIP, port 80 → container 8080.
 
 ## Helm explanation
 
 `helm/app-chart/` is a standard chart:
 
-- `Chart.yaml` — chart metadata (name `app-chart`, version 0.1.0,
+- `Chart.yaml` — chart metadata (name `app-chart`, version 0.2.0,
   appVersion 1.0.0).
 - `values.yaml` — the only file Jenkins ever edits: `image.repository`,
   `image.tag`, `replicaCount`, service type/ports, resources and probe
@@ -322,7 +323,7 @@ See `argocd/setup.md` for the full steps. In short:
 ```bash
 # Install ArgoCD (once per cluster).
 kubectl create namespace argocd
-kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.4/manifests/install.yaml
+kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.6/manifests/install.yaml
 
 # Register this repository's Application.
 kubectl apply -f argocd/application.yaml
@@ -418,6 +419,13 @@ through this sandbox's egress proxy — see the note in
   is `gitops-demo` with source path `helm/app-chart`.
 - `bash scripts/local-checks.sh` runs all of the above in one go and
   passes.
+
+> **13 December 2026 changes (re-run pending):** the greeting name is
+> now capped at 100 characters with a sixth `GreetingServiceTest` unit
+> test (11 tests total), both deployment paths gained a startup probe
+> and a read-only root filesystem, and the Jenkins tool moved to JDK
+> 21. The results and screenshots above still show the verified 8
+> December run; re-run `bash scripts/local-checks.sh` to refresh them.
 
 ### What was not tested (and why)
 
