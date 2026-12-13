@@ -25,6 +25,11 @@ resources:
     memory: 512Mi
 
 probes:
+  # Startup probe guards JVM warm-up: liveness/readiness only start
+  # once it succeeds (up to failureThreshold x periodSeconds).
+  startup:
+    periodSeconds: 10
+    failureThreshold: 30
   readiness:
     initialDelaySeconds: 15
     periodSeconds: 10
