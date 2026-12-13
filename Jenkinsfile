@@ -5,7 +5,10 @@
 // values file and commit it back so ArgoCD deploys the new version.
 //
 // REQUIRED JENKINS SETUP (see README.md for the full walkthrough):
-//   - Tools: JDK 17 and Maven 3.9 configured in Jenkins global tools.
+//   - Tools: JDK 21 and Maven 3.9 configured in Jenkins global tools.
+//     The app compiles to Java 17 bytecode (java.version in app/pom.xml),
+//     which JDK 21 builds fine, and JDK 21 matches the Docker build
+//     stage and the Jenkins LTS controller requirement.
 //   - Credentials:
 //       'docker-hub-credentials' - Docker Hub (or other registry) username
 //           and password, type "Username with password".
@@ -38,9 +41,11 @@ pipeline {
 
     tools {
         // Names must match the Jenkins global tools (Manage Jenkins ->
-        // Tools). JDK 17 builds the app; the Jenkins controller itself
-        // needs Java 21 or later on current LTS (2.580.x).
-        jdk 'JDK 17'
+        // Tools). JDK 21 builds the app (it still targets Java 17
+        // bytecode) and matches the Docker build stage; the Jenkins
+        // controller itself also needs Java 21 or later on current LTS
+        // (2.580.x).
+        jdk 'JDK 21'
         maven 'Maven 3.9'
     }
 
@@ -48,6 +53,9 @@ pipeline {
         // The 'Build and Test' stage does an explicit `checkout scm`, so
         // skip the default checkout to avoid checking out twice.
         skipDefaultCheckout(true)
+        timeout(time: 30, unit: 'MINUTES')
+        buildDiscarder(logRotator(numToKeepStr: '10'))
+        timestamps()
     }
 
     parameters {
