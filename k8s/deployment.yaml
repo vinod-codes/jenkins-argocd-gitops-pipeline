@@ -35,9 +35,15 @@ spec:
                 - ALL
             runAsNonRoot: true
             runAsUser: 10001
+            # The jar is immutable at runtime; only /tmp (mounted below)
+            # stays writable for the JVM/Tomcat temp directory.
+            readOnlyRootFilesystem: true
           ports:
             - containerPort: 8080
               name: http
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
           resources:
             requests:
               cpu: 250m
@@ -45,6 +51,15 @@ spec:
             limits:
               cpu: 500m
               memory: 512Mi
+          # Startup probe: liveness must not kill a pod whose JVM is
+          # still warming up. Liveness/readiness only start once this
+          # probe succeeds, with up to 300s (30 x 10s) of startup grace.
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            periodSeconds: 10
+            failureThreshold: 30
           readinessProbe:
             httpGet:
               path: /health
@@ -57,3 +72,6 @@ spec:
               port: 8080
             initialDelaySeconds: 30
             periodSeconds: 15
+      volumes:
+        - name: tmp
+          emptyDir: {}

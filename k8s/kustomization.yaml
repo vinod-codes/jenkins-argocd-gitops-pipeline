@@ -5,5 +5,9 @@ resources:
   - namespace.yaml
   - deployment.yaml
   - service.yaml
-commonLabels:
-  app: gitops-demo
+# labels replaces the deprecated commonLabels field (Kustomize 5.x).
+# includeSelectors keeps the old behaviour of labelling selectors too.
+labels:
+  - pairs:
+      app: gitops-demo
+    includeSelectors: true
