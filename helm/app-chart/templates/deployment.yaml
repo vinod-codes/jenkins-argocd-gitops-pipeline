@@ -31,11 +31,23 @@ spec:
                 - ALL
             runAsNonRoot: true
             runAsUser: 10001
+            # The jar is immutable at runtime; only /tmp (mounted
+            # below) stays writable for the JVM/Tomcat temp directory.
+            readOnlyRootFilesystem: true
           ports:
             - name: http
               containerPort: 8080
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            periodSeconds: {{ .Values.probes.startup.periodSeconds }}
+            failureThreshold: {{ .Values.probes.startup.failureThreshold }}
           readinessProbe:
             httpGet:
               path: /health
@@ -48,3 +60,6 @@ spec:
               port: 8080
             initialDelaySeconds: {{ .Values.probes.liveness.initialDelaySeconds }}
             periodSeconds: {{ .Values.probes.liveness.periodSeconds }}
+      volumes:
+        - name: tmp
+          emptyDir: {}
