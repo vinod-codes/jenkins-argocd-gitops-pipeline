@@ -2,7 +2,11 @@
 # Multi-stage build: Maven builds the jar, then a slim JRE image runs it.
 # Build with: docker build -t docker.io/vinodg/gitops-demo:1.0.0 .
 
-FROM maven:3.9.9-eclipse-temurin-21 AS build
+# Maven is pinned to an exact patch (3.9.11): the floating 3.9 tag
+# moves under the build. Maven 3.10.x images exist; move only after a
+# verified build, since the pom pins plugin versions for the offline
+# repository.
+FROM maven:3.9.11-eclipse-temurin-21 AS build
 WORKDIR /src
 COPY app/pom.xml app/pom.xml
 COPY app/src app/src
