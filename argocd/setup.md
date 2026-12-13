@@ -4,16 +4,20 @@
 
 ```bash
 kubectl create namespace argocd
-kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.4/manifests/install.yaml
+kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.6/manifests/install.yaml
 kubectl wait --for=condition=available deployment/argocd-server -n argocd --timeout=300s
 ```
 
-ArgoCD 3.6.4 is the latest stable release as of 2 December 2026 (the
+ArgoCD 3.6.6 is the latest stable release as of 10 December 2026 (the
 3.6 line is current; 3.5 and 3.4 still receive patches, 3.3 is end of
-life). 3.6.4 (2 December 2026) is a patch release: a controller fix
-for resources filtered out by `resource.selectors`, plus git and UI
-bug fixes. This repository's Application uses no `resource.selectors`,
-so the fix changes nothing for this setup. Note that 3.6.3
+life). There is no 3.6.5 release: it was tagged but its release build
+failed, and 3.6.6 carries its changes. 3.6.6 bundles Helm 4.3.3, the
+December security release that refuses external `$ref` values in chart
+`values.schema.json` files — this repository's chart has no schema
+file, so the change does not affect it. 3.6.4 (2 December 2026) added a
+controller fix for resources filtered out by `resource.selectors`;
+this repository's Application uses no `resource.selectors`, so that
+fix changes nothing for this setup either. Note that 3.6.3
 (24 November 2026) is a security release: it fixes seven advisories,
 including an unauthenticated request that can crash the API server,
 so do not install 3.6.2 or earlier. The next minor, 3.7, is scheduled
