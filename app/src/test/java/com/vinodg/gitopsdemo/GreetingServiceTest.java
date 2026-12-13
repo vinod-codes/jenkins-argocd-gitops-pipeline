@@ -30,6 +30,13 @@ class GreetingServiceTest {
     }
 
     @Test
+    void greetCapsVeryLongNames() {
+        String longName = "a".repeat(250);
+        String greeting = greetingService.greet(longName);
+        assertEquals("Hello, " + "a".repeat(100) + "! Welcome to the GitOps demo.", greeting);
+    }
+
+    @Test
     void versionIsSet() {
         assertEquals("1.0.0", greetingService.version());
         assertTrue(GreetingService.VERSION.matches("\\d+\\.\\d+\\.\\d+"));
