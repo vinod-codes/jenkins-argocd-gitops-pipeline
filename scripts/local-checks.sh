@@ -6,7 +6,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MAVEN="${MAVEN:-$HOME/workspace/.tools/apache-maven-3.9.9/bin/mvn}"
-HELM="${HELM:-$HOME/workspace/.tools/linux-amd64/helm}"
+HELM="${HELM:-$HOME/workspace/.tools/helm}"
 
 # The system JDK on this machine is a JRE-headless install: it has no
 # javac and no compiler release data (lib/ct.sym), so `mvn clean test`
