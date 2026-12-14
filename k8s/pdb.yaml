@@ -1,0 +1,18 @@
+# PodDisruptionBudget for gitops-demo (plain-manifest path).
+#
+# With 2 replicas, a voluntary disruption such as a node drain could
+# still evict both pods at once. This budget keeps at least one pod
+# serving through voluntary disruptions. The Helm chart carries the
+# same budget as templates/pdb.yaml for the ArgoCD/Helm path.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: gitops-demo
+  namespace: gitops-demo
+  labels:
+    app: gitops-demo
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: gitops-demo
