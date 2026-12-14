@@ -1,7 +1,7 @@
 # Jenkins + SonarQube + ArgoCD GitOps Pipeline
 
 ![Java 17](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)
-![Spring Boot 4.1.3](https://img.shields.io/badge/Spring%20Boot-4.1.3-6DB33F?logo=springboot&logoColor=white)
+![Spring Boot 4.2.0](https://img.shields.io/badge/Spring%20Boot-4.2.0-6DB33F?logo=springboot&logoColor=white)
 ![Maven 3.9](https://img.shields.io/badge/Maven-3.9-C71A36?logo=apachemaven&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-multi--stage-2496ED?logo=docker&logoColor=white)
 ![Helm](https://img.shields.io/badge/Helm-3%20%7C%204-0F1689?logo=helm&logoColor=white)
@@ -110,9 +110,9 @@ in the cluster. Nobody applies manifests by hand. The flow here is:
 | Layer | Choice |
 |---|---|
 | Language | Java 17 |
-| Framework | Spring Boot 4.1.3 (web + Thymeleaf) — upgraded 4 Dec 2026 from 3.5.16, the final 3.x open-source patch (3.5.x left open-source support on 30 Jun 2026 and the Dec 2026 CVEs, including CVE-2026-59414, CVSS 9.1, disclosed 2 Dec 2026, have no open-source fix on 3.5.x). The generation change brings Spring Framework 7, Jakarta EE 11 and Jackson 3; 4.1.3 is the latest 4.1 patch (OSS support to 31 Jul 2027). Spring Boot 4.2.0 (19 Nov 2026, OSS support to 31 Dec 2027) is the newest line and the next upgrade target, to land only after the test suite has been run on it |
+| Framework | Spring Boot 4.2.0 (web + Thymeleaf) — upgraded 4 Dec 2026 from 3.5.16, the final 3.x open-source patch (3.5.x left open-source support on 30 Jun 2026 and the Dec 2026 CVEs, including CVE-2026-59414, CVSS 9.1, disclosed 2 Dec 2026, have no open-source fix on 3.5.x), then to 4.2.0 on 14 Dec 2026 after the full test suite passed on it. The generation change brings Spring Framework 7, Jakarta EE 11 and Jackson 3; 4.2.0 (19 Nov 2026) is the newest line, with open-source support to 31 Dec 2027 |
 | Build | Maven 3.9 |
-| Tests | JUnit 6.0.3 (managed by Spring Boot 4.1.3), Spring Boot Test, MockMvc |
+| Tests | JUnit 6.1.3 (managed by Spring Boot 4.2.0), Spring Boot Test, MockMvc |
 | Code quality | SonarQube (sonar-maven-plugin 5.9.0.7382) |
 | CI | Jenkins declarative pipeline |
 | Container | Docker, multi-stage build, Temurin 21 |
@@ -301,13 +301,21 @@ The Service is ClusterIP, port 80 → container 8080.
 
 `helm/app-chart/` is a standard chart:
 
-- `Chart.yaml` — chart metadata (name `app-chart`, version 0.2.0,
+- `Chart.yaml` — chart metadata (name `app-chart`, version 0.3.0,
   appVersion 1.0.0).
 - `values.yaml` — the only file Jenkins ever edits: `image.repository`,
   `image.tag`, `replicaCount`, service type/ports, resources and probe
   timings.
 - `templates/deployment.yaml` and `templates/service.yaml` — the manifests,
   rendered from the values above.
+- `templates/pdb.yaml` — a PodDisruptionBudget (`minAvailable: 1`) so a
+  node drain or cluster upgrade cannot evict both replicas at once.
+  Toggle with `podDisruptionBudget.enabled`.
+- `templates/networkpolicy.yaml` — ingress on the service target port
+  only and egress for DNS only; everything else is denied. Needs a CNI
+  that enforces NetworkPolicy to take effect. Toggle with
+  `networkPolicy.enabled`. The plain manifests in `k8s/` carry the same
+  budget and policy as `pdb.yaml` and `networkpolicy.yaml`.
 - `templates/NOTES.txt` — the message Helm prints after install.
 
 Render it without a cluster to check it:
@@ -386,23 +394,24 @@ That runs `mvn clean test`, lints and renders the Helm chart with
 
 ### Local test results
 
-Verified 8 December 2026 in this workspace (Temurin JDK 21, Maven 3.9.9,
+Verified 14 December 2026 in this workspace (Temurin JDK 21, Maven 3.9.11,
 offline against a local repository populated by
 `scripts/populate-maven-repo.py`, because Java cannot reach Maven Central
 through this sandbox's egress proxy — see the note in
 [Troubleshooting](#troubleshooting)):
 
-- `mvn -f app/pom.xml clean test` — **BUILD SUCCESS, 10 tests run, 0
-  failures, 0 errors, 0 skipped** (5 `GreetingServiceTest` unit tests +
-  5 `HomeControllerTest` MockMvc HTTP tests; `mvn clean test` took 56.2 s
-  in total). The Surefire run is warning-free: Mockito runs as a Java
-  agent (see `app/pom.xml`), so the JDK 21 self-attachment warning from
-  earlier runs is gone.
+- `mvn -f app/pom.xml clean test` — **BUILD SUCCESS, 11 tests run, 0
+  failures, 0 errors, 0 skipped** (6 `GreetingServiceTest` unit tests +
+  5 `HomeControllerTest` MockMvc HTTP tests; re-run 14 Dec 2026 on
+  Spring Boot 4.2.0, Temurin 21). Mockito runs as a Java agent (see
+  `app/pom.xml`), so the JDK 21 self-attachment warning from earlier
+  runs is gone.
 - `mvn -f app/pom.xml clean package -DskipTests` — **BUILD SUCCESS**
-  (16.4 s), executable jar `app/target/gitops-demo-1.0.0.jar` (21.6 MB,
-  Spring Boot repackaged). The jar plugin is pinned to 3.4.2 in
-  `app/pom.xml` because Boot 4.1.3 manages 3.5.1, which needs
-  plexus-utils 4.0.3 — not in the pre-populated offline repository.
+  (re-run 14 Dec 2026), executable jar `app/target/gitops-demo-1.0.0.jar` (21.8 MB,
+  Spring Boot repackaged). The jar and resources plugin versions are
+  pinned in `app/pom.xml` (3.4.2 / 3.3.1): the Boot 4.2.0 starter
+  parent manages their configuration but not their versions, so the
+  pins keep the build reproducible on any Maven version.
 - Ran the built jar locally and curled it: `/health` returned
   `{"status":"UP","version":"1.0.0","app":"gitops-demo"}` (key order
   varies run to run — the endpoint returns `Map.of`; 6 Dec showed
@@ -447,8 +456,8 @@ through this sandbox's egress proxy — see the note in
 
 ## Screenshots
 
-Real output from local runs on 8 December 2026 (Spring Boot 4.1.3, Temurin
-JDK 21, Maven 3.9.9, Helm 3.17.0). The images are terminal captures of actual
+Real output from local runs on 14 December 2026 (Spring Boot 4.2.0, Temurin
+JDK 21, Maven 3.9.11, Helm 3.19.0). The images are terminal captures of actual
 commands — nothing is mocked up. Jenkins runs, ArgoCD sync,
 `kubectl apply`, Docker builds and SonarQube scans have no screenshots
 because they cannot run in this environment; see
@@ -458,8 +467,9 @@ because they cannot run in this environment; see
 
 ![Tests and local checks](docs/screenshots/tests.svg)
 
-`bash scripts/local-checks.sh` — 10 tests pass, the Helm chart renders 2
-manifests, and every YAML file parses.
+`bash scripts/local-checks.sh` — 11 tests pass, the Helm chart renders 4
+manifests (NetworkPolicy, PodDisruptionBudget, Service, Deployment), and
+every YAML file parses.
 
 ### App running locally
 
@@ -472,8 +482,10 @@ The built jar running on `http://localhost:8080` — `/health`,
 
 ![Helm chart render](docs/screenshots/helm-template.svg)
 
-`helm template gitops-demo helm/app-chart` — Service + Deployment with
-the pinned image, `/health` probes and the non-root security context.
+`helm lint` + `helm template gitops-demo helm/app-chart` — the chart
+renders a NetworkPolicy, a PodDisruptionBudget, the Service and the
+Deployment with the pinned image, `/health` probes and the non-root
+security context.
 
 ## Troubleshooting
 
