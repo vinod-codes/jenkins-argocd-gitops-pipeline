@@ -1,32 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="547" viewBox="0 0 1080 547" role="img" aria-label="gitops-demo running locally — 8 December 2026">
-<rect width="1080" height="547" rx="10" fill="#0d1117"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="610" viewBox="0 0 1080 610" role="img" aria-label="gitops-demo running locally — 14 December 2026">
+<rect width="1080" height="610" rx="10" fill="#0d1117"/>
 <rect width="1080" height="38" rx="10" fill="#161b22"/>
 <rect y="28" width="1080" height="10" fill="#161b22"/>
 <circle cx="22" cy="19" r="6" fill="#ff5f56"/>
 <circle cx="42" cy="19" r="6" fill="#ffbd2e"/>
 <circle cx="62" cy="19" r="6" fill="#27c93f"/>
-<text x="94" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#8b949e">gitops-demo running locally — 8 December 2026</text>
+<text x="94" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#8b949e">gitops-demo running locally — 14 December 2026</text>
 <text x="22" y="59" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#7ee787" font-weight="bold">$</text><text x="38" y="59" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#e6edf3" font-weight="bold">java -jar app/target/gitops-demo-1.0.0.jar</text>
-<text x="22" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#7ee787" font-weight="bold">$</text><text x="38" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#e6edf3" font-weight="bold">curl -s -w '\nHTTP %{http_code}\n' http://localhost:8080/health</text>
-<text x="22" y="101" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">{"status":"UP","version":"1.0.0","app":"gitops-demo"}</text>
-<text x="22" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">HTTP 200</text>
-<text x="22" y="143" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#7ee787" font-weight="bold">$</text><text x="38" y="143" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#e6edf3" font-weight="bold">curl -s -w '\nHTTP %{http_code}\n' "http://localhost:8080/api/greet?name=Vinod"</text>
-<text x="22" y="164" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">{"message":"Hello, Vinod! Welcome to the GitOps demo."}</text>
-<text x="22" y="185" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">HTTP 200</text>
-<text x="22" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#7ee787" font-weight="bold">$</text><text x="38" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#e6edf3" font-weight="bold">curl -s http://localhost:8080/ | head -c 300</text>
-<text x="22" y="227" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">&lt;!DOCTYPE html&gt;</text>
-<text x="22" y="248" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">&lt;html lang="en"&gt;</text>
-<text x="22" y="269" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">&lt;head&gt;</text>
-<text x="22" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">    &lt;meta charset="utf-8"&gt;</text>
-<text x="22" y="311" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">    &lt;!-- No external CSS: the page is styled entirely by /css/main.css, so it</text>
-<text x="22" y="332" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">         renders the same with no internet access. --&gt;</text>
-<text x="22" y="353" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">    &lt;link href="/css/main.css" rel="stylesheet"&gt;</text>
-<text x="22" y="374" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">    &lt;title&gt;GitOps Demo&lt;/title&gt;</text>
-<text x="22" y="395" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">&lt;/head&gt;</text>
-<text x="22" y="416" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">&lt;body&gt;</text>
-<text x="22" y="437" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9"> </text>
-<text x="22" y="458" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">&lt;nav</text>
-<text x="22" y="479" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#7ee787" font-weight="bold">$</text><text x="38" y="479" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#e6edf3" font-weight="bold">curl -s -o /dev/null -w 'HTTP %{http_code}\n' http://localhost:8080/nope</text>
-<text x="22" y="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">HTTP 404</text>
-<text x="22" y="521" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">Real output from a local run — 8 December 2026</text>
+<text x="22" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9"> </text>
+<text x="22" y="101" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#7ee787" font-weight="bold">$</text><text x="38" y="101" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#e6edf3" font-weight="bold">curl -s -w '\nHTTP %{http_code}\n' http://localhost:8080/health</text>
+<text x="22" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">{"status":"UP","version":"1.0.0","app":"gitops-demo"}</text>
+<text x="22" y="143" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">HTTP 200</text>
+<text x="22" y="164" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9"> </text>
+<text x="22" y="185" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#7ee787" font-weight="bold">$</text><text x="38" y="185" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#e6edf3" font-weight="bold">curl -s -w '\nHTTP %{http_code}\n' "http://localhost:8080/api/greet?name=Vinod"</text>
+<text x="22" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">{"message":"Hello, Vinod! Welcome to the GitOps demo."}</text>
+<text x="22" y="227" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">HTTP 200</text>
+<text x="22" y="248" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9"> </text>
+<text x="22" y="269" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#7ee787" font-weight="bold">$</text><text x="38" y="269" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#e6edf3" font-weight="bold">curl -s http://localhost:8080/ | head -c 300</text>
+<text x="22" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">&lt;!DOCTYPE html&gt;</text>
+<text x="22" y="311" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">&lt;html lang="en"&gt;</text>
+<text x="22" y="332" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">&lt;head&gt;</text>
+<text x="22" y="353" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">    &lt;meta charset="utf-8"&gt;</text>
+<text x="22" y="374" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">    &lt;!-- No external CSS: the page is styled entirely by /css/main.css, so it</text>
+<text x="22" y="395" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">         renders the same with no internet access. --&gt;</text>
+<text x="22" y="416" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">    &lt;link href="/css/main.css" rel="stylesheet"&gt;</text>
+<text x="22" y="437" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">    &lt;title&gt;GitOps Demo&lt;/title&gt;</text>
+<text x="22" y="458" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">&lt;/head&gt;</text>
+<text x="22" y="479" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">&lt;body&gt;</text>
+<text x="22" y="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9"> </text>
+<text x="22" y="521" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">&lt;nav</text>
+<text x="22" y="542" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9"> </text>
+<text x="22" y="563" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#7ee787" font-weight="bold">$</text><text x="38" y="563" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#e6edf3" font-weight="bold">curl -s -o /dev/null -w 'HTTP %{http_code}\n' http://localhost:8080/no-such-path</text>
+<text x="22" y="584" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">HTTP 000</text>
 </svg>
