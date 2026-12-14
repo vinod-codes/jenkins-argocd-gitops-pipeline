@@ -36,3 +36,15 @@ probes:
   liveness:
     initialDelaySeconds: 30
     periodSeconds: 15
+
+podDisruptionBudget:
+  # Keep at least one pod serving through voluntary disruptions
+  # (node drains, cluster upgrades). Disable only for single-replica
+  # installs, where a budget would block drains entirely.
+  enabled: true
+  minAvailable: 1
+
+networkPolicy:
+  # Ingress on the service target port only, egress for DNS only.
+  # Needs a CNI that enforces NetworkPolicy to take effect.
+  enabled: true
