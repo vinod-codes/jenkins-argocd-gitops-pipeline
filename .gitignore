@@ -19,3 +19,10 @@ Thumbs.db
 
 # Local environment notes (may contain host-specific paths)
 local-notes.md
+
+# Secrets / environment (never commit real credentials)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
