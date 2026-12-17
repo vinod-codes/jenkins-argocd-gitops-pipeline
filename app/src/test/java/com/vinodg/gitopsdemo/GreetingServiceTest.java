@@ -37,6 +37,25 @@ class GreetingServiceTest {
     }
 
     @Test
+    void greetCapDoesNotSplitSurrogatePair() {
+        // 99 letters + an emoji (a surrogate pair) puts the high
+        // surrogate exactly at the 100-char cap; it must be dropped
+        // whole, not left as a lone surrogate.
+        String greeting = greetingService.greet("a".repeat(99) + "\uD83D\uDE00xyz");
+        assertEquals("Hello, " + "a".repeat(99) + "! Welcome to the GitOps demo.", greeting);
+    }
+
+    @Test
+    void greetStripsControlCharacters() {
+        // Newlines/escape codes in a reflected name would enable log
+        // forging; they must not survive into the greeting.
+        assertEquals("Hello, Vinod FAKE LOG LINE! Welcome to the GitOps demo.",
+                greetingService.greet("Vinod\nFAKE LOG LINE"));
+        assertEquals("Hello, World! Welcome to the GitOps demo.",
+                greetingService.greet("\n\t\r"));
+    }
+
+    @Test
     void versionIsSet() {
         assertEquals("1.0.0", greetingService.version());
         assertTrue(GreetingService.VERSION.matches("\\d+\\.\\d+\\.\\d+"));
