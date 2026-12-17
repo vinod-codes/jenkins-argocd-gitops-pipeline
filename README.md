@@ -141,7 +141,7 @@ in the cluster. Nobody applies manifests by hand. The flow here is:
 │       │   ├── templates/index.html         # Thymeleaf welcome page
 │       │   └── static/css/main.css
 │       └── test/java/com/vinodg/gitopsdemo/
-│           ├── GreetingServiceTest.java     # 6 unit tests
+│           ├── GreetingServiceTest.java     # 7 unit tests
 │           └── HomeControllerTest.java      # 5 HTTP tests (MockMvc)
 ├── k8s/                       # Plain Kubernetes manifests (no Helm needed)
 │   ├── namespace.yaml
@@ -394,15 +394,15 @@ That runs `mvn clean test`, lints and renders the Helm chart with
 
 ### Local test results
 
-Verified 14 December 2026 in this workspace (Temurin JDK 21, Maven 3.9.11,
+Verified 15 December 2026 in this workspace (Temurin JDK 21, Maven 3.9.11,
 offline against a local repository populated by
 `scripts/populate-maven-repo.py`, because Java cannot reach Maven Central
 through this sandbox's egress proxy — see the note in
 [Troubleshooting](#troubleshooting)):
 
-- `mvn -f app/pom.xml clean test` — **BUILD SUCCESS, 11 tests run, 0
-  failures, 0 errors, 0 skipped** (6 `GreetingServiceTest` unit tests +
-  5 `HomeControllerTest` MockMvc HTTP tests; re-run 14 Dec 2026 on
+- `mvn -f app/pom.xml clean test` — **BUILD SUCCESS, 12 tests run, 0
+  failures, 0 errors, 0 skipped** (7 `GreetingServiceTest` unit tests +
+  5 `HomeControllerTest` MockMvc HTTP tests; re-run 15 Dec 2026 on
   Spring Boot 4.2.0, Temurin 21). Mockito runs as a Java agent (see
   `app/pom.xml`), so the JDK 21 self-attachment warning from earlier
   runs is gone.
@@ -421,20 +421,26 @@ through this sandbox's egress proxy — see the note in
   `/api/greet?name=Vinod` returned
   `{"message":"Hello, Vinod! Welcome to the GitOps demo."}`, `/` rendered
   the welcome page, and an unknown path returned 404.
-- `helm template gitops-demo helm/app-chart` — rendered 2 valid manifests
-  (Service + Deployment, image `docker.io/vinodg/gitops-demo:1.0.0`,
-  readiness/liveness probes on `/health`).
+- `helm lint` + `helm template helm/app-chart` (Helm 4.3.3) — lint
+  clean; rendered 5 valid manifests (NetworkPolicy, PodDisruptionBudget,
+  Service, Deployment, HorizontalPodAutoscaler). The Deployment carries
+  a zero-unavailable rolling-update strategy, topology spread,
+  `automountServiceAccountToken: false`, and no static `replicas` field
+  while autoscaling is enabled.
 - Every YAML file in `k8s/` and `argocd/` parses; the ArgoCD Application
   is `gitops-demo` with source path `helm/app-chart`.
 - `bash scripts/local-checks.sh` runs all of the above in one go and
   passes.
 
-> **13 December 2026 changes (re-run pending):** the greeting name is
-> now capped at 100 characters with a sixth `GreetingServiceTest` unit
-> test (11 tests total), both deployment paths gained a startup probe
-> and a read-only root filesystem, and the Jenkins tool moved to JDK
-> 21. The results and screenshots above still show the verified 8
-> December run; re-run `bash scripts/local-checks.sh` to refresh them.
+> **15 December 2026 changes (verified above):** greeting names now
+> have control characters stripped (log-forging guard, seventh
+> `GreetingServiceTest`), the app shuts down gracefully on SIGTERM
+> (`server.shutdown=graceful`) and never leaks stack traces in error
+> responses, both deployment paths gained a zero-unavailable
+> rolling-update strategy, topology spread, no service-account token,
+> and a CPU HorizontalPodAutoscaler (2–5 replicas, chart 0.4.0), and
+> the Jenkins pipeline now gates the Docker push on a Trivy image
+> scan (fixable HIGH/CRITICAL findings block the push).
 
 ### What was not tested (and why)
 
@@ -456,8 +462,8 @@ through this sandbox's egress proxy — see the note in
 
 ## Screenshots
 
-Real output from local runs on 14 December 2026 (Spring Boot 4.2.0, Temurin
-JDK 21, Maven 3.9.11, Helm 3.19.0). The images are terminal captures of actual
+Real output from local runs on 15 December 2026 (Spring Boot 4.2.0, Temurin
+JDK 21, Maven 3.9.11, Helm 4.3.3). The images are terminal captures of actual
 commands — nothing is mocked up. Jenkins runs, ArgoCD sync,
 `kubectl apply`, Docker builds and SonarQube scans have no screenshots
 because they cannot run in this environment; see
@@ -467,7 +473,7 @@ because they cannot run in this environment; see
 
 ![Tests and local checks](docs/screenshots/tests.svg)
 
-`bash scripts/local-checks.sh` — 11 tests pass, the Helm chart renders 4
+`bash scripts/local-checks.sh` — 12 tests pass, the Helm chart renders 4
 manifests (NetworkPolicy, PodDisruptionBudget, Service, Deployment), and
 every YAML file parses.
 
@@ -510,6 +516,10 @@ bash scripts/cleanup.sh
 # Deletes the ArgoCD Application, the Helm release, the plain manifests,
 # the namespace, and the local Docker image.
 ```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
 
 ## Author
 
