@@ -400,8 +400,8 @@ offline against a local repository populated by
 through this sandbox's egress proxy — see the note in
 [Troubleshooting](#troubleshooting)):
 
-- `mvn -f app/pom.xml clean test` — **BUILD SUCCESS, 12 tests run, 0
-  failures, 0 errors, 0 skipped** (7 `GreetingServiceTest` unit tests +
+- `mvn -f app/pom.xml clean test` — **BUILD SUCCESS, 13 tests run, 0
+  failures, 0 errors, 0 skipped** (8 `GreetingServiceTest` unit tests +
   5 `HomeControllerTest` MockMvc HTTP tests; re-run 15 Dec 2026 on
   Spring Boot 4.2.0, Temurin 21). Mockito runs as a Java agent (see
   `app/pom.xml`), so the JDK 21 self-attachment warning from earlier
@@ -473,8 +473,9 @@ because they cannot run in this environment; see
 
 ![Tests and local checks](docs/screenshots/tests.svg)
 
-`bash scripts/local-checks.sh` — 12 tests pass, the Helm chart renders 4
-manifests (NetworkPolicy, PodDisruptionBudget, Service, Deployment), and
+`bash scripts/local-checks.sh` — 13 tests pass, the Helm chart renders 5
+manifests (NetworkPolicy, PodDisruptionBudget, Service, Deployment,
+HorizontalPodAutoscaler), and
 every YAML file parses.
 
 ### App running locally
@@ -489,8 +490,8 @@ The built jar running on `http://localhost:8080` — `/health`,
 ![Helm chart render](docs/screenshots/helm-template.svg)
 
 `helm lint` + `helm template gitops-demo helm/app-chart` — the chart
-renders a NetworkPolicy, a PodDisruptionBudget, the Service and the
-Deployment with the pinned image, `/health` probes and the non-root
+renders a NetworkPolicy, a PodDisruptionBudget, the Service, the
+Deployment and a HorizontalPodAutoscaler with the pinned image, `/health` probes and the non-root
 security context.
 
 ## Troubleshooting
