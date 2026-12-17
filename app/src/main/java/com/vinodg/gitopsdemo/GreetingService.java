@@ -20,8 +20,23 @@ public class GreetingService {
 
     public String greet(String name) {
         String safeName = (name == null || name.isBlank()) ? "World" : name.trim();
+        // Strip control characters (newlines, tabs, escape codes):
+        // the name is reflected into the HTML page and can end up in
+        // log lines, where raw control characters enable log forging
+        // and terminal-escape tricks. Ordinary names never contain
+        // them, so removing them changes nothing for real callers.
+        safeName = safeName.replaceAll("\\p{Cntrl}+", " ").trim();
+        if (safeName.isBlank()) {
+            safeName = "World";
+        }
         if (safeName.length() > MAX_NAME_LENGTH) {
-            safeName = safeName.substring(0, MAX_NAME_LENGTH);
+            // Do not split a surrogate pair (e.g. an emoji) at the cap:
+            // a lone surrogate renders as a replacement character.
+            int end = MAX_NAME_LENGTH;
+            if (Character.isHighSurrogate(safeName.charAt(end - 1))) {
+                end--;
+            }
+            safeName = safeName.substring(0, end);
         }
         return "Hello, " + safeName + "! Welcome to the GitOps demo.";
     }
