@@ -141,12 +141,15 @@ in the cluster. Nobody applies manifests by hand. The flow here is:
 │       │   ├── templates/index.html         # Thymeleaf welcome page
 │       │   └── static/css/main.css
 │       └── test/java/com/vinodg/gitopsdemo/
-│           ├── GreetingServiceTest.java     # 7 unit tests
+│           ├── GreetingServiceTest.java     # 8 unit tests
 │           └── HomeControllerTest.java      # 5 HTTP tests (MockMvc)
 ├── k8s/                       # Plain Kubernetes manifests (no Helm needed)
 │   ├── namespace.yaml
 │   ├── deployment.yaml         # 2 replicas, /health probes, resource limits
 │   ├── service.yaml            # ClusterIP, port 80 -> 8080
+│   ├── hpa.yaml                # CPU autoscaling, 2-5 replicas
+│   ├── pdb.yaml                # PodDisruptionBudget: keep 1 pod up during drains
+│   ├── networkpolicy.yaml      # Ingress on 8080 only, egress for DNS only
 │   └── kustomization.yaml
 ├── helm/app-chart/             # Helm chart (what ArgoCD syncs)
 │   ├── Chart.yaml
@@ -154,11 +157,16 @@ in the cluster. Nobody applies manifests by hand. The flow here is:
 │   └── templates/
 │       ├── deployment.yaml
 │       ├── service.yaml
+│       ├── hpa.yaml
+│       ├── pdb.yaml
+│       ├── networkpolicy.yaml
 │       ├── _helpers.tpl
 │       └── NOTES.txt
 ├── argocd/
 │   ├── application.yaml        # ArgoCD Application (automated sync, prune, self-heal)
 │   └── setup.md                # ArgoCD install and sync instructions
+├── docs/screenshots/           # SVG transcripts of real local runs
+├── LICENSE
 └── scripts/
     ├── local-checks.sh         # Runs mvn test + helm lint/template + YAML checks locally
     ├── cleanup.sh              # Manual teardown (never auto-runs against a cluster)
@@ -301,13 +309,18 @@ The Service is ClusterIP, port 80 → container 8080.
 
 `helm/app-chart/` is a standard chart:
 
-- `Chart.yaml` — chart metadata (name `app-chart`, version 0.3.0,
+- `Chart.yaml` — chart metadata (name `app-chart`, version 0.4.0,
   appVersion 1.0.0).
 - `values.yaml` — the only file Jenkins ever edits: `image.repository`,
   `image.tag`, `replicaCount`, service type/ports, resources and probe
   timings.
 - `templates/deployment.yaml` and `templates/service.yaml` — the manifests,
   rendered from the values above.
+- `templates/hpa.yaml` — a CPU HorizontalPodAutoscaler (2–5 replicas at
+  70% CPU; needs metrics-server). Toggle with `autoscaling.enabled`;
+  while it is on, the Deployment drops its static `replicas` field and
+  the HPA owns the count. The plain manifests carry the same autoscaler
+  as `k8s/hpa.yaml`.
 - `templates/pdb.yaml` — a PodDisruptionBudget (`minAvailable: 1`) so a
   node drain or cluster upgrade cannot evict both replicas at once.
   Toggle with `podDisruptionBudget.enabled`.
@@ -400,10 +413,13 @@ offline against a local repository populated by
 through this sandbox's egress proxy — see the note in
 [Troubleshooting](#troubleshooting)):
 
-- `mvn -f app/pom.xml clean test` — **BUILD SUCCESS, 13 tests run, 0
-  failures, 0 errors, 0 skipped** (8 `GreetingServiceTest` unit tests +
-  5 `HomeControllerTest` MockMvc HTTP tests; re-run 15 Dec 2026 on
-  Spring Boot 4.2.0, Temurin 21). Mockito runs as a Java agent (see
+- `mvn -f app/pom.xml clean test` — the suite now has **13 tests**
+  (8 `GreetingServiceTest` unit tests + 5 `HomeControllerTest` MockMvc
+  HTTP tests, counted in the test sources). The 15 Dec 2026 run captured
+  in the screenshots below was **BUILD SUCCESS, 12 tests run, 0
+  failures, 0 errors, 0 skipped** (7 + 5, on Spring Boot 4.2.0,
+  Temurin 21); a version-string unit test was added after that capture.
+  Mockito runs as a Java agent (see
   `app/pom.xml`), so the JDK 21 self-attachment warning from earlier
   runs is gone.
 - `mvn -f app/pom.xml clean package -DskipTests` — **BUILD SUCCESS**
@@ -473,10 +489,10 @@ because they cannot run in this environment; see
 
 ![Tests and local checks](docs/screenshots/tests.svg)
 
-`bash scripts/local-checks.sh` — 13 tests pass, the Helm chart renders 5
-manifests (NetworkPolicy, PodDisruptionBudget, Service, Deployment,
-HorizontalPodAutoscaler), and
-every YAML file parses.
+`bash scripts/local-checks.sh` — 12 tests pass in this 15 Dec capture
+(the suite has since grown to 13; see [Testing](#testing)), the Helm
+chart renders 5 manifests (NetworkPolicy, PodDisruptionBudget, Service,
+Deployment, HorizontalPodAutoscaler), and every YAML file parses.
 
 ### App running locally
 
