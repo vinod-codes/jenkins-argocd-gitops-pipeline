@@ -7,6 +7,7 @@ resources:
   - service.yaml
   - pdb.yaml
   - networkpolicy.yaml
+  - hpa.yaml
 # labels replaces the deprecated commonLabels field (Kustomize 5.x).
 # includeSelectors keeps the old behaviour of labelling selectors too.
 labels:

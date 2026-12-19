@@ -7,6 +7,14 @@ metadata:
     app: gitops-demo
 spec:
   replicas: 2
+  # Rollouts never drop below the full replica count: surge one new
+  # pod first, only then retire an old one. The default strategy
+  # (maxUnavailable 25%) can briefly run a single pod during deploys.
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
   selector:
     matchLabels:
       app: gitops-demo
@@ -15,6 +23,24 @@ spec:
       labels:
         app: gitops-demo
     spec:
+      # The app never calls the Kubernetes API, so do not mount a
+      # service-account token into the pod: a compromised container
+      # then has no cluster credentials to abuse.
+      automountServiceAccountToken: false
+      # Matches the app's graceful-shutdown window
+      # (spring.lifecycle.timeout-per-shutdown-phase=20s) plus margin
+      # for endpoint deregistration before SIGKILL.
+      terminationGracePeriodSeconds: 30
+      # Spread the two replicas across nodes when the cluster has
+      # more than one, so a single node loss cannot take both pods.
+      # ScheduleAnyway keeps single-node demo clusters schedulable.
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: gitops-demo
       # Run as a non-root user (the image runs as appuser, UID 10001).
       securityContext:
         runAsNonRoot: true

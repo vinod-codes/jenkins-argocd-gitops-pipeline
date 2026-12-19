@@ -1,0 +1,32 @@
+# Horizontal Pod Autoscaler: scale the stateless demo app on CPU.
+# Requests are set on the container (250m CPU), which is what the
+# utilization percentage is measured against. The floor of 2 keeps
+# the same availability as the static replica count; the ceiling of
+# 5 bounds cost on a demo cluster. Requires metrics-server (or an
+# equivalent metrics provider) in the cluster.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: gitops-demo
+  namespace: gitops-demo
+  labels:
+    app: gitops-demo
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: gitops-demo
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+  behavior:
+    scaleDown:
+      # Wait five minutes before scaling down so a brief traffic dip
+      # does not flap the replica count.
+      stabilizationWindowSeconds: 300
