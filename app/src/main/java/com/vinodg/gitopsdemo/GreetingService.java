@@ -26,6 +26,11 @@ public class GreetingService {
         // and terminal-escape tricks. Ordinary names never contain
         // them, so removing them changes nothing for real callers.
         safeName = safeName.replaceAll("\\p{Cntrl}+", " ").trim();
+        // Also strip Unicode format characters (bidi overrides such as
+        // U+202E, zero-width joiners/spaces): reflected into the page
+        // they can visually reorder or hide text. Real names do not
+        // need them.
+        safeName = safeName.replaceAll("\\p{Cf}+", "").trim();
         if (safeName.isBlank()) {
             safeName = "World";
         }
