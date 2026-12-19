@@ -5,7 +5,16 @@ metadata:
   labels:
     {{- include "app-chart.labels" . | nindent 4 }}
 spec:
+  {{- if not .Values.autoscaling.enabled }}
   replicas: {{ .Values.replicaCount }}
+  {{- end }}
+  # Rollouts never drop below the full replica count (see the plain
+  # k8s/deployment.yaml for the reasoning).
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
   selector:
     matchLabels:
       {{- include "app-chart.selectorLabels" . | nindent 6 }}
@@ -14,6 +23,20 @@ spec:
       labels:
         {{- include "app-chart.selectorLabels" . | nindent 8 }}
     spec:
+      # The app never calls the Kubernetes API: no service-account
+      # token in the pod, and a termination grace period matching
+      # the app's graceful-shutdown window (20s) plus margin.
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      # Spread replicas across nodes where possible; ScheduleAnyway
+      # keeps single-node demo clusters schedulable.
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              {{- include "app-chart.selectorLabels" . | nindent 14 }}
       # Run as a non-root user (the image runs as appuser, UID 10001).
       securityContext:
         runAsNonRoot: true
