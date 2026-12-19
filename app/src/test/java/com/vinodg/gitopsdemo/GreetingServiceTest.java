@@ -56,6 +56,14 @@ class GreetingServiceTest {
     }
 
     @Test
+    void greetStripsBidiFormatCharacters() {
+        // U+202E (right-to-left override) reflected into the page can
+        // visually reorder the greeting; it must not survive.
+        assertEquals("Hello, Vinod! Welcome to the GitOps demo.",
+                greetingService.greet("Vin\u202Eod"));
+    }
+
+    @Test
     void versionIsSet() {
         assertEquals("1.0.0", greetingService.version());
         assertTrue(GreetingService.VERSION.matches("\\d+\\.\\d+\\.\\d+"));
