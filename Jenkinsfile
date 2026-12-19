@@ -1,7 +1,8 @@
 // Jenkins declarative pipeline for the gitops-demo Java application.
 //
 // Flow: checkout -> Maven build and unit tests -> SonarQube analysis and
-// quality gate -> Docker build and push -> update the image tag in the Helm
+// quality gate -> Docker build -> Trivy image scan (gate) -> push ->
+// update the image tag in the Helm
 // values file and commit it back so ArgoCD deploys the new version.
 //
 // REQUIRED JENKINS SETUP (see README.md for the full walkthrough):
@@ -113,8 +114,20 @@ pipeline {
                     env.IMAGE_TAG = imageTag
                     def imageRef = "${params.REGISTRY}/${params.IMAGE_NAMESPACE}/${params.IMAGE_NAME}:${imageTag}"
                     env.IMAGE_REF = imageRef
+                    def image = docker.build(imageRef, '.')
+                    // Scan before pushing: fixable HIGH/CRITICAL
+                    // findings fail the build (--ignore-unfixed keeps
+                    // CVEs with no patch yet from blocking forever).
+                    // The report is archived either way. Requires
+                    // Trivy on the agent.
+                    def trivyStatus = sh(
+                        script: "trivy image ${imageRef} --scanners vuln,secret,misconfig --exit-code 1 --ignore-unfixed --severity HIGH,CRITICAL -f table -o trivy-image-report.txt",
+                        returnStatus: true)
+                    archiveArtifacts artifacts: 'trivy-image-report.txt', allowEmptyArchive: true
+                    if (trivyStatus != 0) {
+                        error 'Trivy image scan found fixable HIGH/CRITICAL issues; see trivy-image-report.txt'
+                    }
                     docker.withRegistry('', 'docker-hub-credentials') {
-                        def image = docker.build(imageRef, '.')
                         image.push()
                         echo "Pushed ${imageRef}"
                     }
