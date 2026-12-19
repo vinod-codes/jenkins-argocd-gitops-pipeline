@@ -141,7 +141,7 @@ in the cluster. Nobody applies manifests by hand. The flow here is:
 │       │   ├── templates/index.html         # Thymeleaf welcome page
 │       │   └── static/css/main.css
 │       └── test/java/com/vinodg/gitopsdemo/
-│           ├── GreetingServiceTest.java     # 8 unit tests
+│           ├── GreetingServiceTest.java     # 9 unit tests
 │           └── HomeControllerTest.java      # 5 HTTP tests (MockMvc)
 ├── k8s/                       # Plain Kubernetes manifests (no Helm needed)
 │   ├── namespace.yaml
@@ -407,18 +407,17 @@ That runs `mvn clean test`, lints and renders the Helm chart with
 
 ### Local test results
 
-Verified 15 December 2026 in this workspace (Temurin JDK 21, Maven 3.9.11,
+Verified 19 December 2026 in this workspace (Temurin JDK 21, Maven 3.9.9,
 offline against a local repository populated by
 `scripts/populate-maven-repo.py`, because Java cannot reach Maven Central
 through this sandbox's egress proxy — see the note in
 [Troubleshooting](#troubleshooting)):
 
-- `mvn -f app/pom.xml clean test` — the suite now has **13 tests**
-  (8 `GreetingServiceTest` unit tests + 5 `HomeControllerTest` MockMvc
-  HTTP tests, counted in the test sources). The 15 Dec 2026 run captured
-  in the screenshots below was **BUILD SUCCESS, 12 tests run, 0
-  failures, 0 errors, 0 skipped** (7 + 5, on Spring Boot 4.2.0,
-  Temurin 21); a version-string unit test was added after that capture.
+- `mvn -f app/pom.xml test` — **BUILD SUCCESS, 14 tests run, 0 failures**
+  on 19 December 2026 (9 `GreetingServiceTest` unit tests + 5
+  `HomeControllerTest` MockMvc HTTP tests, on Spring Boot 4.2.0,
+  Temurin 21), including a bidi/format-character stripping test added
+  that day. The screenshots below are that 19 December run.
   Mockito runs as a Java agent (see
   `app/pom.xml`), so the JDK 21 self-attachment warning from earlier
   runs is gone.
@@ -478,8 +477,8 @@ through this sandbox's egress proxy — see the note in
 
 ## Screenshots
 
-Real output from local runs on 15 December 2026 (Spring Boot 4.2.0, Temurin
-JDK 21, Maven 3.9.11, Helm 4.3.3). The images are terminal captures of actual
+Real output from local runs on 19 December 2026 (Spring Boot 4.2.0, Temurin
+JDK 21, Maven 3.9.9, Helm 3.19.0). The images are terminal captures of actual
 commands — nothing is mocked up. Jenkins runs, ArgoCD sync,
 `kubectl apply`, Docker builds and SonarQube scans have no screenshots
 because they cannot run in this environment; see
@@ -489,8 +488,8 @@ because they cannot run in this environment; see
 
 ![Tests and local checks](docs/screenshots/tests.svg)
 
-`bash scripts/local-checks.sh` — 12 tests pass in this 15 Dec capture
-(the suite has since grown to 13; see [Testing](#testing)), the Helm
+`mvn -f app/pom.xml test` plus Helm checks — 14 tests pass in this
+19 Dec 2026 capture (see [Testing](#testing)), the Helm
 chart renders 5 manifests (NetworkPolicy, PodDisruptionBudget, Service,
 Deployment, HorizontalPodAutoscaler), and every YAML file parses.
 
