@@ -44,6 +44,15 @@ podDisruptionBudget:
   enabled: true
   minAvailable: 1
 
+autoscaling:
+  # CPU-based autoscaling (autoscaling/v2). Needs metrics-server in
+  # the cluster. When enabled the Deployment drops its static
+  # replicas field and the HPA owns the count between min and max.
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 70
+
 networkPolicy:
   # Ingress on the service target port only, egress for DNS only.
   # Needs a CNI that enforces NetworkPolicy to take effect.
