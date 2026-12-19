@@ -1,114 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="2269" viewBox="0 0 1080 2269" role="img" aria-label="bash scripts/local-checks.sh — 14 December 2026">
-<rect width="1080" height="2269" rx="10" fill="#0d1117"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="484" viewBox="0 0 1080 484" role="img" aria-label="mvn test + helm (19 Dec 2026)">
+<rect width="1080" height="484" rx="10" fill="#0d1117"/>
 <rect width="1080" height="38" rx="10" fill="#161b22"/>
 <rect y="28" width="1080" height="10" fill="#161b22"/>
 <circle cx="22" cy="19" r="6" fill="#ff5f56"/>
 <circle cx="42" cy="19" r="6" fill="#ffbd2e"/>
 <circle cx="62" cy="19" r="6" fill="#27c93f"/>
-<text x="94" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#8b949e">bash scripts/local-checks.sh — 14 December 2026</text>
-<text x="22" y="59" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#7ee787" font-weight="bold">$</text><text x="38" y="59" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#e6edf3" font-weight="bold">bash scripts/local-checks.sh</text>
-<text x="22" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">== 1. Shell syntax check ==</text>
-<text x="22" y="101" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">scripts parse OK</text>
-<text x="22" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">== 2. Maven unit tests (offline: the local repo was populated by scripts/populate-maven-repo.py) ==</text>
-<text x="22" y="143" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Scanning for projects...</text>
-<text x="22" y="164" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] </text>
-<text x="22" y="185" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] -----------------------&lt; com.vinodg:gitops-demo &gt;-----------------------</text>
-<text x="22" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Building gitops-demo 1.0.0</text>
-<text x="22" y="227" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO]   from pom.xml</text>
-<text x="22" y="248" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] --------------------------------[ jar ]---------------------------------</text>
-<text x="22" y="269" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] </text>
-<text x="22" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] --- clean:3.5.0:clean (default-clean) @ gitops-demo ---</text>
-<text x="22" y="311" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Deleting /home/hatch/workspace/devops-projects/jenkins-argocd-gitops-pipeline/app/target</text>
-<text x="22" y="332" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] </text>
-<text x="22" y="353" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] --- resources:3.3.1:resources (default-resources) @ gitops-demo ---</text>
-<text x="22" y="374" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Copying 1 resource from src/main/resources to target/classes</text>
-<text x="22" y="395" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Copying 2 resources from src/main/resources to target/classes</text>
-<text x="22" y="416" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] </text>
-<text x="22" y="437" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] --- compiler:3.14.1:compile (default-compile) @ gitops-demo ---</text>
-<text x="22" y="458" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Recompiling the module because of changed source code.</text>
-<text x="22" y="479" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Compiling 4 source files with javac [debug parameters release 17] to target/classes</text>
-<text x="22" y="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] </text>
-<text x="22" y="521" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] --- resources:3.3.1:testResources (default-testResources) @ gitops-demo ---</text>
-<text x="22" y="542" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] skip non existing resourceDirectory /home/hatch/workspace/devops-projects/jenkins-argocd-gitops-p</text>
-<text x="22" y="563" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  ipeline/app/src/test/resources</text>
-<text x="22" y="584" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] </text>
-<text x="22" y="605" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ gitops-demo ---</text>
-<text x="22" y="626" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Recompiling the module because of changed dependency.</text>
-<text x="22" y="647" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/test-classes</text>
-<text x="22" y="668" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] </text>
-<text x="22" y="689" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] --- surefire:3.5.6:test (default-test) @ gitops-demo ---</text>
-<text x="22" y="710" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider</text>
-<text x="22" y="731" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] </text>
-<text x="22" y="752" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] -------------------------------------------------------</text>
-<text x="22" y="773" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO]  T E S T S</text>
-<text x="22" y="794" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] -------------------------------------------------------</text>
-<text x="22" y="815" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Running com.vinodg.gitopsdemo.GreetingServiceTest</text>
-<text x="22" y="836" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.197 s -- in</text>
-<text x="22" y="857" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  com.vinodg.gitopsdemo.GreetingServiceTest</text>
-<text x="22" y="878" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Running com.vinodg.gitopsdemo.HomeControllerTest</text>
-<text x="22" y="899" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">05:16:55.634 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils --</text>
-<text x="22" y="920" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  Could not detect default configuration classes for test class</text>
-<text x="22" y="941" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  [com.vinodg.gitopsdemo.HomeControllerTest]: HomeControllerTest does not declare any static,</text>
-<text x="22" y="962" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  non-private, non-final, nested classes annotated with @Configuration.</text>
-<text x="22" y="983" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">05:16:56.052 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper --</text>
-<text x="22" y="1004" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  Found @SpringBootConfiguration com.vinodg.gitopsdemo.GitopsDemoApplication for test class</text>
-<text x="22" y="1025" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  com.vinodg.gitopsdemo.HomeControllerTest</text>
-<text x="22" y="1046" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9"> </text>
-<text x="22" y="1067" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  .   ____          _            __ _ _</text>
-<text x="22" y="1088" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9"> /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \</text>
-<text x="22" y="1109" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \</text>
-<text x="22" y="1130" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9"> \\/  ___)| |_)| | | | | || (_| |  ) ) ) )</text>
-<text x="22" y="1151" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  '  |____| .__|_| |_|_| |_\__, | / / / /</text>
-<text x="22" y="1172" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9"> =========|_|==============|___/=/_/_/_/</text>
-<text x="22" y="1193" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9"> </text>
-<text x="22" y="1214" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9"> :: Spring Boot ::                (v4.2.0)</text>
-<text x="22" y="1235" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9"> </text>
-<text x="22" y="1256" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">2026-12-14T05:16:56.912Z  INFO 35618 --- [           main] c.vinodg.gitopsdemo.HomeControllerTest   :</text>
-<text x="22" y="1277" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  Starting HomeControllerTest using Java 21.0.13.1 with PID 35618 (started by root in</text>
-<text x="22" y="1298" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  /home/hatch/workspace/devops-projects/jenkins-argocd-gitops-pipeline/app)</text>
-<text x="22" y="1319" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">2026-12-14T05:16:56.913Z  INFO 35618 --- [           main] c.vinodg.gitopsdemo.HomeControllerTest   :</text>
-<text x="22" y="1340" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  No active profile set, falling back to 1 default profile: "default"</text>
-<text x="22" y="1361" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">2026-12-14T05:16:59.248Z  INFO 35618 --- [           main] o.s.b.w.a.WelcomePageHandlerMapping      :</text>
-<text x="22" y="1382" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  Adding welcome page template: index</text>
-<text x="22" y="1403" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">2026-12-14T05:17:00.144Z  INFO 35618 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext :</text>
-<text x="22" y="1424" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  Initializing Spring TestDispatcherServlet ''</text>
-<text x="22" y="1445" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">2026-12-14T05:17:00.145Z  INFO 35618 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  :</text>
-<text x="22" y="1466" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  Initializing Servlet ''</text>
-<text x="22" y="1487" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">2026-12-14T05:17:00.154Z  INFO 35618 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  :</text>
-<text x="22" y="1508" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  Completed initialization in 3 ms</text>
-<text x="22" y="1529" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">2026-12-14T05:17:00.244Z  INFO 35618 --- [           main] c.vinodg.gitopsdemo.HomeControllerTest   :</text>
-<text x="22" y="1550" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  Started HomeControllerTest in 3.884 seconds (process running for 7.606)</text>
-<text x="22" y="1571" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.104 s -- in</text>
-<text x="22" y="1592" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  com.vinodg.gitopsdemo.HomeControllerTest</text>
-<text x="22" y="1613" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] </text>
-<text x="22" y="1634" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Results:</text>
-<text x="22" y="1655" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] </text>
-<text x="22" y="1676" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0</text>
-<text x="22" y="1697" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] </text>
-<text x="22" y="1718" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] ------------------------------------------------------------------------</text>
-<text x="22" y="1739" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] BUILD SUCCESS</text>
-<text x="22" y="1760" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] ------------------------------------------------------------------------</text>
-<text x="22" y="1781" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Total time:  15.740 s</text>
-<text x="22" y="1802" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Finished at: 2026-12-14T05:17:02Z</text>
-<text x="22" y="1823" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] ------------------------------------------------------------------------</text>
-<text x="22" y="1844" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">== 3. Helm chart lint + render ==</text>
-<text x="22" y="1865" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">==&gt; Linting /home/hatch/workspace/devops-projects/jenkins-argocd-gitops-pipeline/helm/app-chart</text>
-<text x="22" y="1886" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Chart.yaml: icon is recommended</text>
-<text x="22" y="1907" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9"> </text>
-<text x="22" y="1928" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">1 chart(s) linted, 0 chart(s) failed</text>
-<text x="22" y="1949" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">rendered 4 manifests: NetworkPolicy, PodDisruptionBudget, Service, Deployment</text>
-<text x="22" y="1970" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">== 4. Plain manifests parse check ==</text>
-<text x="22" y="1991" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">/home/hatch/workspace/devops-projects/jenkins-argocd-gitops-pipeline/k8s/deployment.yaml -&gt;</text>
-<text x="22" y="2012" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  ['Deployment']</text>
-<text x="22" y="2033" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">/home/hatch/workspace/devops-projects/jenkins-argocd-gitops-pipeline/k8s/kustomization.yaml -&gt;</text>
-<text x="22" y="2054" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  ['Kustomization']</text>
-<text x="22" y="2075" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">/home/hatch/workspace/devops-projects/jenkins-argocd-gitops-pipeline/k8s/namespace.yaml -&gt; ['Namespace']</text>
-<text x="22" y="2096" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">/home/hatch/workspace/devops-projects/jenkins-argocd-gitops-pipeline/k8s/networkpolicy.yaml -&gt;</text>
-<text x="22" y="2117" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  ['NetworkPolicy']</text>
-<text x="22" y="2138" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">/home/hatch/workspace/devops-projects/jenkins-argocd-gitops-pipeline/k8s/pdb.yaml -&gt;</text>
-<text x="22" y="2159" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  ['PodDisruptionBudget']</text>
-<text x="22" y="2180" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">/home/hatch/workspace/devops-projects/jenkins-argocd-gitops-pipeline/k8s/service.yaml -&gt; ['Service']</text>
-<text x="22" y="2201" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">== 5. ArgoCD manifest parse check ==</text>
-<text x="22" y="2222" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">Application: gitops-demo | path: helm/app-chart</text>
-<text x="22" y="2243" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">All local checks passed.</text>
+<text x="94" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#8b949e">mvn test + helm (19 Dec 2026)</text>
+<text x="22" y="59" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#7ee787" font-weight="bold">$</text><text x="38" y="59" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#e6edf3" font-weight="bold">mvn -f app/pom.xml test</text>
+<text x="22" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Running com.vinodg.gitopsdemo.GreetingServiceTest</text>
+<text x="22" y="101" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.183 s -- in</text>
+<text x="22" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  com.vinodg.gitopsdemo.GreetingServiceTest</text>
+<text x="22" y="143" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Running com.vinodg.gitopsdemo.HomeControllerTest</text>
+<text x="22" y="164" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.859 s -- in</text>
+<text x="22" y="185" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">  com.vinodg.gitopsdemo.HomeControllerTest</text>
+<text x="22" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0</text>
+<text x="22" y="227" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] BUILD SUCCESS</text>
+<text x="22" y="248" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#7ee787" font-weight="bold">$</text><text x="38" y="248" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#e6edf3" font-weight="bold">helm lint helm/app-chart</text>
+<text x="22" y="269" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">==&gt; Linting helm/app-chart</text>
+<text x="22" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">[INFO] Chart.yaml: icon is recommended</text>
+<text x="22" y="311" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9"> </text>
+<text x="22" y="332" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">1 chart(s) linted, 0 chart(s) failed</text>
+<text x="22" y="353" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#7ee787" font-weight="bold">$</text><text x="38" y="353" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#e6edf3" font-weight="bold">helm template helm/app-chart | grep ^kind:</text>
+<text x="22" y="374" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">kind: NetworkPolicy</text>
+<text x="22" y="395" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">kind: PodDisruptionBudget</text>
+<text x="22" y="416" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">kind: Service</text>
+<text x="22" y="437" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">kind: Deployment</text>
+<text x="22" y="458" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">kind: HorizontalPodAutoscaler</text>
 </svg>
