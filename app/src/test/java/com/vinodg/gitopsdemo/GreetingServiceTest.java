@@ -64,6 +64,12 @@ class GreetingServiceTest {
     }
 
     @Test
+    void greetCollapsesRepeatedInternalWhitespace() {
+        assertEquals("Hello, Vinod G! Welcome to the GitOps demo.",
+                greetingService.greet("  Vinod    G  "));
+    }
+
+    @Test
     void versionIsSet() {
         assertEquals("1.0.0", greetingService.version());
         assertTrue(GreetingService.VERSION.matches("\\d+\\.\\d+\\.\\d+"));
