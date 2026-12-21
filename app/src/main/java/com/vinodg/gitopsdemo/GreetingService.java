@@ -31,6 +31,11 @@ public class GreetingService {
         // they can visually reorder or hide text. Real names do not
         // need them.
         safeName = safeName.replaceAll("\\p{Cf}+", "").trim();
+        // Collapse repeated internal whitespace ("Vinod   G" from a
+        // copied query string) to single spaces, so the greeting and
+        // any log line read cleanly. Single spaces in real names are
+        // untouched.
+        safeName = safeName.replaceAll("\\s+", " ");
         if (safeName.isBlank()) {
             safeName = "World";
         }
