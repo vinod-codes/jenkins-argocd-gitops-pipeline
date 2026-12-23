@@ -70,6 +70,15 @@ class GreetingServiceTest {
     }
 
     @Test
+    void greetTreatsNonBreakingSpaceAsSpace() {
+        // A name pasted from a web page often carries U+00A0 instead
+        // of a plain space; Java's \s does not match it, so it must
+        // be normalised explicitly or it survives into the greeting.
+        assertEquals("Hello, Vinod G! Welcome to the GitOps demo.",
+                greetingService.greet("Vinod\u00A0\u00A0G"));
+    }
+
+    @Test
     void versionIsSet() {
         assertEquals("1.0.0", greetingService.version());
         assertTrue(GreetingService.VERSION.matches("\\d+\\.\\d+\\.\\d+"));
