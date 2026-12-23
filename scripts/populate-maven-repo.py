@@ -55,14 +55,14 @@ SEEDS = [
     ("org.junit.jupiter", "junit-jupiter-api", "6.0.3"),
     ("org.junit.jupiter", "junit-jupiter-engine", "6.0.3"),
     # Spring Boot application (adapted from the reference project)
-    ("org.springframework.boot", "spring-boot-starter-parent", "4.2.0"),
-    ("org.springframework.boot", "spring-boot-starter-web", "4.2.0"),
-    ("org.springframework.boot", "spring-boot-starter-thymeleaf", "4.2.0"),
-    ("org.springframework.boot", "spring-boot-starter-test", "4.2.0"),
+    ("org.springframework.boot", "spring-boot-starter-parent", "4.2.1"),
+    ("org.springframework.boot", "spring-boot-starter-web", "4.2.1"),
+    ("org.springframework.boot", "spring-boot-starter-thymeleaf", "4.2.1"),
+    ("org.springframework.boot", "spring-boot-starter-test", "4.2.1"),
     # Boot 4 split the test slices: @AutoConfigureMockMvc lives in the
     # webmvc test starter, not in spring-boot-starter-test.
-    ("org.springframework.boot", "spring-boot-starter-webmvc-test", "4.2.0"),
-    ("org.springframework.boot", "spring-boot-maven-plugin", "4.2.0"),
+    ("org.springframework.boot", "spring-boot-starter-webmvc-test", "4.2.1"),
+    ("org.springframework.boot", "spring-boot-maven-plugin", "4.2.1"),
     ("org.sonarsource.scanner.maven", "sonar-maven-plugin", "5.9.0.7382"),
 ]
 
@@ -315,7 +315,7 @@ def main():
     # under this project's own dependencyManagement. Resolve such
     # dependencies against the Boot parent's managed versions instead.
     root = effective_pom("org.springframework.boot",
-                         "spring-boot-starter-parent", "4.2.0")
+                         "spring-boot-starter-parent", "4.2.1")
     fallback_mgmt = root["mgmt"] if root else {}
     fallback_props = root["props"] if root else {}
     seen = set()
