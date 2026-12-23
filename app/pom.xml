@@ -19,7 +19,10 @@
           4.2.0 on 14 Dec 2026 (19 Nov 2026 release, OSS support to
           31 Dec 2027) after the full test suite passed on it locally
           — the upgrade was verified by running the tests, not landed
-          as a blind version bump.
+          as a blind version bump. Patch-upgraded to 4.2.1 on
+          23 Dec 2026 (17 Dec 2026 release fixing four CVEs,
+          CVE-2026-59463 to CVE-2026-59466) after the full test
+          suite passed on it locally.
         - Java 11 -> 17
         - groupId and artifact renamed to com.vinodg / gitops-demo
         - spring-boot-devtools dropped: a dev-only dependency has no place
@@ -41,7 +44,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.2.0</version>
+        <version>4.2.1</version>
     </parent>
 
     <properties>
