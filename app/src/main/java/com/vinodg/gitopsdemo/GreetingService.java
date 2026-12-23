@@ -33,9 +33,11 @@ public class GreetingService {
         safeName = safeName.replaceAll("\\p{Cf}+", "").trim();
         // Collapse repeated internal whitespace ("Vinod   G" from a
         // copied query string) to single spaces, so the greeting and
-        // any log line read cleanly. Single spaces in real names are
-        // untouched.
-        safeName = safeName.replaceAll("\\s+", " ");
+        // any log line read cleanly. Java's \s does not match
+        // non-breaking or other Unicode spaces (a name pasted from a
+        // web page often carries U+00A0), so those are listed too.
+        // Single spaces in real names are untouched.
+        safeName = safeName.replaceAll("[\\s\\u00A0\\u2000-\\u200A\\u202F\\u205F\\u3000]+", " ");
         if (safeName.isBlank()) {
             safeName = "World";
         }
@@ -46,7 +48,9 @@ public class GreetingService {
             if (Character.isHighSurrogate(safeName.charAt(end - 1))) {
                 end--;
             }
-            safeName = safeName.substring(0, end);
+            // Trim again: the cut can land just after a space, and a
+            // trailing space before the "!" reads as a typo.
+            safeName = safeName.substring(0, end).trim();
         }
         return "Hello, " + safeName + "! Welcome to the GitOps demo.";
     }
