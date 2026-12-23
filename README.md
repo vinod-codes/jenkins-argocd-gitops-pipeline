@@ -141,7 +141,7 @@ in the cluster. Nobody applies manifests by hand. The flow here is:
 │       │   ├── templates/index.html         # Thymeleaf welcome page
 │       │   └── static/css/main.css
 │       └── test/java/com/vinodg/gitopsdemo/
-│           ├── GreetingServiceTest.java     # 10 unit tests
+│           ├── GreetingServiceTest.java     # 11 unit tests
 │           └── HomeControllerTest.java      # 5 HTTP tests (MockMvc)
 ├── k8s/                       # Plain Kubernetes manifests (no Helm needed)
 │   ├── namespace.yaml
@@ -407,17 +407,20 @@ That runs `mvn clean test`, lints and renders the Helm chart with
 
 ### Local test results
 
-Verified 21 December 2026 in this workspace (Temurin JDK 21, Maven 3.9.9,
+Verified 23 December 2026 in this workspace (Temurin JDK 21, Maven 3.9.9,
 offline against a local repository populated by
 `scripts/populate-maven-repo.py`, because Java cannot reach Maven Central
 through this sandbox's egress proxy — see the note in
 [Troubleshooting](#troubleshooting)):
 
-- `mvn -f app/pom.xml test` — **BUILD SUCCESS, 15 tests run, 0 failures**
-  on 21 December 2026 (10 `GreetingServiceTest` unit tests + 5
-  `HomeControllerTest` MockMvc HTTP tests, on Spring Boot 4.2.0,
-  Temurin 21), including a repeated-internal-whitespace collapsing
-  test added that day. The screenshots below are that 21 December run.
+- `mvn -f app/pom.xml test` — **BUILD SUCCESS, 16 tests run, 0 failures**
+  on 23 December 2026 (11 `GreetingServiceTest` unit tests + 5
+  `HomeControllerTest` MockMvc HTTP tests, on Spring Boot 4.2.1,
+  Temurin 21), including a non-breaking-space greeting test added that
+  day. Spring Boot was patch-upgraded 4.2.0 → 4.2.1 the same day
+  (17 December 2026 release fixing CVE-2026-59463 to CVE-2026-59466);
+  the full suite passed on 4.2.1 before the bump was kept. The
+  screenshots below are that 23 December run.
   Mockito runs as a Java agent (see
   `app/pom.xml`), so the JDK 21 self-attachment warning from earlier
   runs is gone.
@@ -436,7 +439,7 @@ through this sandbox's egress proxy — see the note in
   `/api/greet?name=Vinod` returned
   `{"message":"Hello, Vinod! Welcome to the GitOps demo."}`, `/` rendered
   the welcome page, and an unknown path returned 404.
-- `helm lint` + `helm template helm/app-chart` (Helm 4.3.3) — lint
+- `helm lint` + `helm template helm/app-chart` (Helm 3.19.0) — lint
   clean; rendered 5 valid manifests (NetworkPolicy, PodDisruptionBudget,
   Service, Deployment, HorizontalPodAutoscaler). The Deployment carries
   a zero-unavailable rolling-update strategy, topology spread,
@@ -477,7 +480,7 @@ through this sandbox's egress proxy — see the note in
 
 ## Screenshots
 
-Real output from local runs on 21 December 2026 (Spring Boot 4.2.0, Temurin
+Real output from local runs on 23 December 2026 (Spring Boot 4.2.1, Temurin
 JDK 21, Maven 3.9.9, Helm 3.19.0). The images are terminal captures of actual
 commands — nothing is mocked up. Jenkins runs, ArgoCD sync,
 `kubectl apply`, Docker builds and SonarQube scans have no screenshots
@@ -488,8 +491,8 @@ because they cannot run in this environment; see
 
 ![Tests and local checks](docs/screenshots/tests.svg)
 
-`mvn -f app/pom.xml test` plus Helm checks — 15 tests pass in this
-21 Dec 2026 capture (see [Testing](#testing)), the Helm
+`mvn -f app/pom.xml test` plus Helm checks — 16 tests pass in this
+23 Dec 2026 capture (see [Testing](#testing)), the Helm
 chart renders 5 manifests (NetworkPolicy, PodDisruptionBudget, Service,
 Deployment, HorizontalPodAutoscaler), and every YAML file parses.
 
