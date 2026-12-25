@@ -37,7 +37,11 @@ public class GreetingService {
         // non-breaking or other Unicode spaces (a name pasted from a
         // web page often carries U+00A0), so those are listed too.
         // Single spaces in real names are untouched.
-        safeName = safeName.replaceAll("[\\s\\u00A0\\u2000-\\u200A\\u202F\\u205F\\u3000]+", " ");
+        safeName = safeName.replaceAll("[\\s\\u00A0\\u2000-\\u200A\\u202F\\u205F\\u3000]+", " ").trim();
+        // The trim matters at the edges: String.trim() does not remove
+        // a leading/trailing non-breaking space, so without it the
+        // collapse above would leave a plain space at each end and
+        // the greeting would read "Hello,  Vinod !".
         if (safeName.isBlank()) {
             safeName = "World";
         }
