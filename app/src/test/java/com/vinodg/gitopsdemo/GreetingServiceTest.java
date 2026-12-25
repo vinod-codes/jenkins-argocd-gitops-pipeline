@@ -79,6 +79,17 @@ class GreetingServiceTest {
     }
 
     @Test
+    void greetTrimsNonBreakingSpacesAtTheEdges() {
+        // String.trim() does not remove U+00A0, so a name copied with
+        // non-breaking spaces around it must still greet cleanly,
+        // without doubled spaces before the name or the "!".
+        assertEquals("Hello, Vinod! Welcome to the GitOps demo.",
+                greetingService.greet("\u00A0Vinod\u00A0"));
+        assertEquals("Hello, World! Welcome to the GitOps demo.",
+                greetingService.greet("\u00A0\u3000"));
+    }
+
+    @Test
     void versionIsSet() {
         assertEquals("1.0.0", greetingService.version());
         assertTrue(GreetingService.VERSION.matches("\\d+\\.\\d+\\.\\d+"));
