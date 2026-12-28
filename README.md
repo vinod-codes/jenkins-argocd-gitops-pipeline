@@ -407,20 +407,21 @@ That runs `mvn clean test`, lints and renders the Helm chart with
 
 ### Local test results
 
-Verified 25 December 2026 in this workspace (Temurin JDK 21, Maven 3.9.9,
+Verified 28 December 2026 in this workspace (Temurin JDK 21, Maven 3.9.9,
 offline against a local repository populated by
 `scripts/populate-maven-repo.py`, because Java cannot reach Maven Central
 through this sandbox's egress proxy — see the note in
 [Troubleshooting](#troubleshooting)):
 
-- `mvn -f app/pom.xml test` — **BUILD SUCCESS, 17 tests run, 0 failures**
-  on 25 December 2026 (12 `GreetingServiceTest` unit tests + 5
+- `mvn -f app/pom.xml test` — **BUILD SUCCESS, 18 tests run, 0 failures**
+  on 28 December 2026 (13 `GreetingServiceTest` unit tests + 5
   `HomeControllerTest` MockMvc HTTP tests, on Spring Boot 4.2.1,
-  Temurin 21), including a non-breaking-space edge-trim greeting test added that
-  day. Spring Boot was patch-upgraded 4.2.0 → 4.2.1 on 23 December 2026
+  Temurin 21), including a joiner-character greeting test added that day
+  (zero-width joiner/non-joiner kept in names, bidi overrides still
+  stripped) and the earlier non-breaking-space edge-trim test. Spring Boot was patch-upgraded 4.2.0 → 4.2.1 on 23 December 2026
   (17 December 2026 release fixing CVE-2026-59463 to CVE-2026-59466);
   the full suite passed on 4.2.1 before the bump was kept. The
-  screenshots below are that 25 December run.
+  screenshots below are that 28 December run.
   Mockito runs as a Java agent (see
   `app/pom.xml`), so the JDK 21 self-attachment warning from earlier
   runs is gone.
@@ -480,7 +481,7 @@ through this sandbox's egress proxy — see the note in
 
 ## Screenshots
 
-Real output from local runs on 25 December 2026 (Spring Boot 4.2.1, Temurin
+Real output from local runs on 28 December 2026 (Spring Boot 4.2.1, Temurin
 JDK 21, Maven 3.9.9, Helm 3.19.0). The images are terminal captures of actual
 commands — nothing is mocked up. Jenkins runs, ArgoCD sync,
 `kubectl apply`, Docker builds and SonarQube scans have no screenshots
@@ -491,8 +492,8 @@ because they cannot run in this environment; see
 
 ![Tests and local checks](docs/screenshots/tests.svg)
 
-`mvn -f app/pom.xml test` plus Helm checks — 17 tests pass in this
-25 Dec 2026 capture (see [Testing](#testing)), the Helm
+`mvn -f app/pom.xml test` plus Helm checks — 18 tests pass in this
+28 Dec 2026 capture (see [Testing](#testing)), the Helm
 chart renders 5 manifests (NetworkPolicy, PodDisruptionBudget, Service,
 Deployment, HorizontalPodAutoscaler), and every YAML file parses.
 
