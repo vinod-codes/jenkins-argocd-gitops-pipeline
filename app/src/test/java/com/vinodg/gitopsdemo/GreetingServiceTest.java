@@ -90,6 +90,19 @@ class GreetingServiceTest {
     }
 
     @Test
+    void greetKeepsJoinerCharactersInNames() {
+        // U+200C (zero-width non-joiner) is part of correctly spelled
+        // Persian/Arabic names and U+200D (zero-width joiner) holds
+        // multi-person emoji together. Both are Unicode format
+        // characters, but stripping them mangles real names, so they
+        // survive while bidi overrides are still removed.
+        assertEquals("Hello, \u0645\u06CC\u200C\u062E\u0648\u0627\u0647\u0645! Welcome to the GitOps demo.",
+                greetingService.greet("\u0645\u06CC\u200C\u062E\u0648\u0627\u0647\u0645"));
+        assertEquals("Hello, Vinod \u200D G! Welcome to the GitOps demo.",
+                greetingService.greet("Vinod \u200D G"));
+    }
+
+    @Test
     void versionIsSet() {
         assertEquals("1.0.0", greetingService.version());
         assertTrue(GreetingService.VERSION.matches("\\d+\\.\\d+\\.\\d+"));
