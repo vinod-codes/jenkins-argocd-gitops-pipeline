@@ -27,10 +27,13 @@ public class GreetingService {
         // them, so removing them changes nothing for real callers.
         safeName = safeName.replaceAll("\\p{Cntrl}+", " ").trim();
         // Also strip Unicode format characters (bidi overrides such as
-        // U+202E, zero-width joiners/spaces): reflected into the page
-        // they can visually reorder or hide text. Real names do not
-        // need them.
-        safeName = safeName.replaceAll("\\p{Cf}+", "").trim();
+        // U+202E, zero-width spaces): reflected into the page they can
+        // visually reorder or hide text. The two joiners are kept:
+        // U+200C (zero-width non-joiner) is part of correctly spelled
+        // Persian/Arabic names, and U+200D (zero-width joiner) is what
+        // holds multi-person emoji together — stripping either mangles
+        // a real name instead of protecting the page.
+        safeName = safeName.replaceAll("[\\p{Cf}&&[^\\u200C\\u200D]]+", "").trim();
         // Collapse repeated internal whitespace ("Vinod   G" from a
         // copied query string) to single spaces, so the greeting and
         // any log line read cleanly. Java's \s does not match
