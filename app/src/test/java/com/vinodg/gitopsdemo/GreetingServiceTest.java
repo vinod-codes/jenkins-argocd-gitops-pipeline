@@ -103,6 +103,19 @@ class GreetingServiceTest {
     }
 
     @Test
+    void greetStripsUnpairedSurrogates() {
+        // Half of a surrogate pair (a truncated emoji from a copied
+        // query string) has no valid UTF-8 encoding and must not be
+        // reflected; a whole pair (a real emoji) stays.
+        assertEquals("Hello, Vinod! Welcome to the GitOps demo.",
+                greetingService.greet("Vinod\uD83D"));
+        assertEquals("Hello, Vinod! Welcome to the GitOps demo.",
+                greetingService.greet("\uDC68Vinod"));
+        assertEquals("Hello, Vinod \uD83D\uDC68! Welcome to the GitOps demo.",
+                greetingService.greet("Vinod \uD83D\uDC68"));
+    }
+
+    @Test
     void versionIsSet() {
         assertEquals("1.0.0", greetingService.version());
         assertTrue(GreetingService.VERSION.matches("\\d+\\.\\d+\\.\\d+"));
