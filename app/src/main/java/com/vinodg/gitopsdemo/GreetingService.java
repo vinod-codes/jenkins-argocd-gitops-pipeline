@@ -34,6 +34,15 @@ public class GreetingService {
         // holds multi-person emoji together — stripping either mangles
         // a real name instead of protecting the page.
         safeName = safeName.replaceAll("[\\p{Cf}&&[^\\u200C\\u200D]]+", "").trim();
+        // Strip unpaired surrogates: a name carrying half of a
+        // surrogate pair (a truncated emoji from a copied query
+        // string, or a deliberately malformed one) has no valid
+        // UTF-8 encoding, so reflecting it would put a replacement
+        // character in the page/JSON and can break strict encoders
+        // downstream. Whole pairs (real emoji) are untouched.
+        safeName = safeName.replaceAll(
+                "(?<![\\uD800-\\uDBFF])[\\uDC00-\\uDFFF]"
+                        + "|[\\uD800-\\uDBFF](?![\\uDC00-\\uDFFF])", "").trim();
         // Collapse repeated internal whitespace ("Vinod   G" from a
         // copied query string) to single spaces, so the greeting and
         // any log line read cleanly. Java's \s does not match
