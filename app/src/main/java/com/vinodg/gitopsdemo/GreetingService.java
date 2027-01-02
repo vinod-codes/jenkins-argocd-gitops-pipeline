@@ -49,7 +49,10 @@ public class GreetingService {
         // non-breaking or other Unicode spaces (a name pasted from a
         // web page often carries U+00A0), so those are listed too.
         // Single spaces in real names are untouched.
-        safeName = safeName.replaceAll("[\\s\\u00A0\\u2000-\\u200A\\u202F\\u205F\\u3000]+", " ").trim();
+        // U+2028/U+2029 (line/paragraph separators) are listed too:
+        // they break lines in logs and pages like a newline, but
+        // Java's \s and \p{Cntrl} both miss them.
+        safeName = safeName.replaceAll("[\\s\\u00A0\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]+", " ").trim();
         // The trim matters at the edges: String.trim() does not remove
         // a leading/trailing non-breaking space, so without it the
         // collapse above would leave a plain space at each end and
