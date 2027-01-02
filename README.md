@@ -141,7 +141,7 @@ in the cluster. Nobody applies manifests by hand. The flow here is:
 │       │   ├── templates/index.html         # Thymeleaf welcome page
 │       │   └── static/css/main.css
 │       └── test/java/com/vinodg/gitopsdemo/
-│           ├── GreetingServiceTest.java     # 14 unit tests
+│           ├── GreetingServiceTest.java     # 15 unit tests
 │           └── HomeControllerTest.java      # 5 HTTP tests (MockMvc)
 ├── k8s/                       # Plain Kubernetes manifests (no Helm needed)
 │   ├── namespace.yaml
@@ -407,23 +407,24 @@ That runs `mvn clean test`, lints and renders the Helm chart with
 
 ### Local test results
 
-Verified 31 December 2026 in this workspace (Temurin JDK 21, Maven 3.9.9,
+Verified 2 January 2027 in this workspace (Temurin JDK 21, Maven 3.9.9,
 offline against a local repository populated by
 `scripts/populate-maven-repo.py`, because Java cannot reach Maven Central
 through this sandbox's egress proxy — see the note in
 [Troubleshooting](#troubleshooting)):
 
-- `mvn -f app/pom.xml test` — **BUILD SUCCESS, 19 tests run, 0 failures**
-  on 31 December 2026 (14 `GreetingServiceTest` unit tests + 5
+- `mvn -f app/pom.xml test` — **BUILD SUCCESS, 20 tests run, 0 failures**
+  on 2 January 2027 (15 `GreetingServiceTest` unit tests + 5
   `HomeControllerTest` MockMvc HTTP tests, on Spring Boot 4.2.1,
-  Temurin 21), including an unpaired-surrogate greeting test added that
-  day (half of a surrogate pair is stripped, whole emoji pairs stay),
+  Temurin 21), including a line/paragraph-separator greeting test added that
+  day (U+2028/U+2029 collapse to a space like a newline), the
+  unpaired-surrogate greeting test (half of a surrogate pair is stripped, whole emoji pairs stay),
   the joiner-character test (zero-width joiner/non-joiner kept in
   names, bidi overrides still stripped) and the earlier
   non-breaking-space edge-trim test. Spring Boot was patch-upgraded 4.2.0 → 4.2.1 on 23 December 2026
   (17 December 2026 release fixing CVE-2026-59463 to CVE-2026-59466);
   the full suite passed on 4.2.1 before the bump was kept. The
-  screenshots below are that 31 December run.
+  screenshots below are that 2 January run.
   Mockito runs as a Java agent (see
   `app/pom.xml`), so the JDK 21 self-attachment warning from earlier
   runs is gone.
