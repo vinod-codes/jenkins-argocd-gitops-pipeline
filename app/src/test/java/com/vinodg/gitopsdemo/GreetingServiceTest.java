@@ -116,6 +116,16 @@ class GreetingServiceTest {
     }
 
     @Test
+    void greetTreatsLineAndParagraphSeparatorsAsSpace() {
+        // U+2028/U+2029 break lines in logs and pages like a
+        // newline, but Java's \s and \p{Cntrl} both miss them.
+        assertEquals("Hello, Vinod G! Welcome to the GitOps demo.",
+                greetingService.greet("Vinod\u2028G"));
+        assertEquals("Hello, Vinod G! Welcome to the GitOps demo.",
+                greetingService.greet("Vinod\u2029G"));
+    }
+
+    @Test
     void versionIsSet() {
         assertEquals("1.0.0", greetingService.version());
         assertTrue(GreetingService.VERSION.matches("\\d+\\.\\d+\\.\\d+"));
